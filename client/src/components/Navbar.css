@@ -1,57 +1,51 @@
-/* Modern Navbar Styles */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+/* Modern Navbar Styles - FridgeMama Theme */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=Inter:wght@400;500;600&display=swap');
 
 :root {
-  /* Base colors */
-  --nav-primary-dark: #0a1628;
-  --nav-primary-blue: #0f2847;
-  --nav-teal-dark: #134e5e;
-  --nav-teal-light: #1a6b7c;
-  --nav-accent: #ffa726;
-  --nav-accent-glow: #ffb74d;
-  --nav-accent-dark: #f57c00;
-  --nav-glass-bg: rgba(255, 255, 255, 0.08);
-  --nav-glass-border: rgba(255, 255, 255, 0.15);
-  --nav-text-light: #e8f4f8;
-  --nav-text-muted: #a3c4cc;
-  --nav-transition: all 0.3s ease;
+  /* Base FridgeMama palette */
+  --nav-primary-dark: #0f5132;
+  --nav-primary-blue: #0a3a24;
+  --nav-teal-dark: #0f5132;
+  --nav-teal-light: #166534;
+  --nav-accent: #b5762a;
+  --nav-accent-glow: rgba(181, 118, 42, 0.2);
+  --nav-accent-dark: #8c5318;
+  --nav-glass-bg: rgba(251, 251, 250, 0.88);
+  --nav-glass-border: rgba(15, 81, 50, 0.12);
+  --nav-text-light: #14181b;
+  --nav-text-muted: #59616a;
+  --nav-transition: all 0.25s ease;
 
-  /* Unique colors for each navigation button */
-  /* Home - Vibrant Red */
-  --nav-home-color: #ff6b6b;
-  --nav-home-hover: #ff5252;
-  --nav-home-bg: rgba(255, 107, 107, 0.15);
+  /* Editorial Link Palette - Pine & Amber */
+  --nav-home-color: #14181b;
+  --nav-home-hover: #0f5132;
+  --nav-home-bg: transparent;
   --nav-home-default: #ffffff;
   
-  /* About - Ocean Blue */
-  --nav-about-color: #4fc3f7;
-  --nav-about-hover: #29b6f6;
-  --nav-about-bg: rgba(79, 195, 247, 0.15);
+  --nav-about-color: #14181b;
+  --nav-about-hover: #0f5132;
+  --nav-about-bg: transparent;
   --nav-about-default: #ffffff;
   
-  /* Tour Guide - Emerald Green */
-  --nav-tour-color: #66bb6a;
-  --nav-tour-hover: #43a047;
-  --nav-tour-bg: rgba(102, 187, 106, 0.15);
+  --nav-tour-color: #14181b;
+  --nav-tour-hover: #0f5132;
+  --nav-tour-bg: transparent;
   --nav-tour-default: #ffffff;
   
-  /* Contact - Purple */
-  --nav-contact-color: #ab47bc;
-  --nav-contact-hover: #8e24aa;
-  --nav-contact-bg: rgba(171, 71, 188, 0.15);
+  --nav-contact-color: #14181b;
+  --nav-contact-hover: #0f5132;
+  --nav-contact-bg: transparent;
   --nav-contact-default: #ffffff;
   
-  /* Login - Orange */
-  --nav-login-color: #ff9800;
-  --nav-login-hover: #fb8c00;
-  --nav-login-bg: rgba(255, 152, 0, 0.15);
+  --nav-login-color: #0f5132;
+  --nav-login-hover: #0a3a24;
+  --nav-login-bg: rgba(15, 81, 50, 0.08);
   --nav-login-default: #ffffff;
   
-  /* Register - Teal/Cyan */
-  --nav-register-color: #26c6da;
-  --nav-register-hover: #00acc1;
-  --nav-register-bg: rgba(38, 198, 218, 0.15);
-  --nav-register-default: #0a1628;
+  --nav-register-color: #ffffff;
+  --nav-register-hover: #ffffff;
+  --nav-register-bg: #0f5132;
+  --nav-register-default: #0f5132;
 }
 
 /* Base Navbar */
@@ -61,19 +55,13 @@
   left: 0;
   right: 0;
   z-index: 1000;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   padding-top: env(safe-area-inset-top);
-  /* Enhanced: Add subtle gradient background with glass effect */
-  background: linear-gradient(135deg, 
-    rgba(10, 22, 40, 0.85) 0%, 
-    rgba(15, 40, 71, 0.85) 50%, 
-    rgba(19, 78, 94, 0.85) 100%
-  );
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  /* Enhanced: Subtle shadow for better separation */
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(251, 251, 250, 0.90);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 4px 20px rgba(16, 24, 32, 0.05);
+  border-bottom: 1px solid rgba(15, 81, 50, 0.12);
 }
 
 /* Container */
@@ -95,11 +83,11 @@
 
 /* Scrolled state - enhanced with stronger blur and shadow */
 .modern-navbar.scrolled {
-  background: rgba(10, 22, 40, 0.95);
+  background: rgba(251, 251, 250, 0.96);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 24px rgba(16, 24, 32, 0.08);
+  border-bottom: 1px solid rgba(15, 81, 50, 0.16);
 }
 
 .modern-navbar.scrolled .navbar-container {
@@ -117,30 +105,28 @@
 /* Enhanced: Logo icon with glow effect */
 .logo-icon {
   font-size: 1.8rem;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  filter: drop-shadow(0 2px 4px rgba(15, 81, 50, 0.2));
   transition: var(--nav-transition);
-  text-shadow: 0 0 10px rgba(255, 167, 38, 0.3);
 }
 
 .navbar-logo:hover .logo-icon {
-  text-shadow: 0 0 20px rgba(255, 167, 38, 0.6), 
-               0 0 30px rgba(255, 167, 38, 0.4);
-  transform: scale(1.1);
+  transform: scale(1.08);
 }
 
 .logo-text {
+  font-family: 'Fraunces', Georgia, serif;
   font-size: 1.6rem;
   font-weight: 700;
-  letter-spacing: 0.5px;
+  letter-spacing: -0.02em;
 }
 
 .logo-travel {
-  color: var(--nav-text-light);
+  color: #0f5132;
 }
 
 .logo-world {
-  color: var(--nav-accent);
-  font-weight: 400;
+  color: #b5762a;
+  font-weight: 500;
 }
 
 /* Desktop Navigation */
@@ -462,20 +448,18 @@
   transform: rotate(-45deg) translate(5px, -5px);
 }
 
-/* Mobile Menu - Enhanced with gradient */
+/* Mobile Menu - Enhanced with FridgeMama frosted style */
 .mobile-menu {
   position: absolute;
   top: 100%;
   left: 0;
   right: 0;
-  background: linear-gradient(180deg, 
-    rgba(10, 22, 40, 0.98) 0%, 
-    rgba(15, 40, 71, 0.98) 100%
-  );
+  background: rgba(251, 251, 250, 0.98);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   overflow: hidden;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(15, 81, 50, 0.15);
+  box-shadow: 0 10px 40px rgba(16, 24, 32, 0.08);
 }
 
 .mobile-links {
@@ -554,12 +538,14 @@
   margin: 1rem 20px;
   text-align: center;
   display: block;
-  background: linear-gradient(135deg, var(--nav-register-color), var(--nav-register-hover)) !important;
-  color: var(--nav-primary-dark) !important;
+  background: var(--brand, #0f5132) !important;
+  color: #ffffff !important;
+  border-radius: 999px;
+  padding: 10px 20px;
 }
 
 .mobile-links .register-btn:hover {
-  background: linear-gradient(135deg, var(--nav-register-hover), var(--nav-register-color)) !important;
+  background: var(--brand-deep, #0a3a24) !important;
   padding-left: 20px;
 }
 
@@ -568,12 +554,14 @@
   margin: 1rem 20px;
   text-align: center;
   display: block;
-  background: linear-gradient(135deg, var(--nav-accent), var(--nav-accent-dark)) !important;
-  color: var(--nav-primary-dark) !important;
+  background: var(--accent, #b5762a) !important;
+  color: #ffffff !important;
+  border-radius: 999px;
+  padding: 10px 20px;
 }
 
 .mobile-links .profile-btn:hover {
-  background: linear-gradient(135deg, var(--nav-accent-glow), var(--nav-accent)) !important;
+  background: var(--accent-dark, #8c5318) !important;
   padding-left: 20px;
 }
 
@@ -636,72 +624,19 @@
   animation-delay: 1s;
 }
 
-/* ===== ABOUT PAGE THEME ===== */
-.modern-navbar.theme-about {
-  background: linear-gradient(135deg, 
-    rgba(19, 78, 94, 0.9) 0%, 
-    rgba(26, 107, 124, 0.9) 50%, 
-    rgba(38, 198, 218, 0.85) 100%
-  );
-}
-
-.modern-navbar.theme-about.scrolled {
-  background: rgba(19, 78, 94, 0.95);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-}
-
-.modern-navbar.theme-about .logo-travel {
-  color: #fff;
-}
-
-.modern-navbar.theme-about .logo-world {
-  color: #ffa726;
-}
-
-/* Enhanced logo glow for About theme */
-.modern-navbar.theme-about .logo-icon {
-  text-shadow: 0 0 15px rgba(38, 198, 218, 0.5);
-}
-
-.modern-navbar.theme-about:hover .logo-icon {
-  text-shadow: 0 0 25px rgba(38, 198, 218, 0.8), 
-               0 0 35px rgba(38, 198, 218, 0.5);
-}
-
-/* Register button for About page - enhanced styling */
-.modern-navbar.theme-about .register-btn {
-  background: linear-gradient(135deg, #26c6da, #00acc1) !important;
-  padding: 10px 24px !important;
-  border-radius: 12px !important;
-  font-weight: 600 !important;
-  font-size: 0.95rem !important;
-  box-shadow: 0 4px 20px rgba(38, 198, 218, 0.5) !important;
-  transition: all 0.3s ease !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
-
-.modern-navbar.theme-about .register-btn:hover {
-  transform: scale(1.05) translateY(-2px) !important;
-  box-shadow: 0 8px 30px rgba(38, 198, 218, 0.7) !important;
-  background: linear-gradient(135deg, #00acc1, #26c6da) !important;
-}
-
-.modern-navbar.theme-about .mobile-menu {
-  background: linear-gradient(180deg, 
-    rgba(19, 78, 94, 0.98) 0%, 
-    rgba(26, 107, 124, 0.98) 100%
-  );
-}
-
-/* ===== DARK THEME ===== */
+/* ===== UNIFIED THEME VARIANTS ===== */
+.modern-navbar.theme-about,
 .modern-navbar.theme-dark {
-  background: linear-gradient(135deg, 
-    rgba(10, 22, 40, 0.95) 0%, 
-    rgba(15, 32, 60, 0.95) 100%
-  );
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(251, 251, 250, 0.92);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(15, 81, 50, 0.12);
+  box-shadow: 0 4px 20px rgba(16, 24, 32, 0.05);
+}
+
+.modern-navbar.theme-about.scrolled,
+.modern-navbar.theme-dark.scrolled {
+  background: rgba(251, 251, 250, 0.96);
+  border-bottom: 1px solid rgba(15, 81, 50, 0.16);
+  box-shadow: 0 4px 24px rgba(16, 24, 32, 0.08);
 }
