@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import ApiClient from '../api';
+import AuthLayout from '../components/AuthLayout';
 import { secrets } from '../secrets';
-import '../css/reset-password.css';
 
 const ResetPassword = () => {
   const [searchParams] = useSearchParams();
@@ -116,85 +116,46 @@ const ResetPassword = () => {
   };
 
   return (
-    <div className="reset-container">
-      <div className="reset-card">
-        <h2>
-          Reset <span>Password</span>
-        </h2>
-        <p className="subtitle">Create a new secure password</p>
-
-        {error && <div className="alert error">{error}</div>}
-        {success && <div className="alert success">{success}</div>}
-        {resendMsg && <div className="alert success">{resendMsg}</div>}
-
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <span className="input-icon">📧</span>
-            <input
-              type="email"
-              placeholder=" "
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-            <label>Email Address</label>
-          </div>
-
-          <div className="form-group">
-            <span className="input-icon">🔢</span>
-            <input
-              type="text"
-              placeholder=" "
-              value={code}
-              onChange={(e) => setCode(normalizeCode(e.target.value))}
-              required
-            />
-            <label>Reset Code</label>
-          </div>
-
-          <button
-            type="button"
-            className="btn-resend-code"
-            onClick={handleResendCode}
-            disabled={resending || submitting}
-          >
-            {resending ? "Resending..." : "Resend Code To Email"}
-          </button>
-
-          <div className="form-group">
-            <span className="input-icon">🔒</span>
-            <input
-              type="password"
-              placeholder=" "
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-            <label>New Password</label>
-          </div>
-
-          <div className="form-group">
-            <span className="input-icon">🔑</span>
-            <input
-              type="password"
-              placeholder=" "
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              required
-            />
-            <label>Confirm Password</label>
-          </div>
-
-          <button type="submit" className="btn-reset" disabled={submitting}>
-            {submitting ? 'Updating...' : 'Update Password'}
-          </button>
-        </form>
-
-        <div className="bottom-text">
-          <Link to="/login">Back to Login</Link>
+    <AuthLayout
+      title="Reset your password"
+      subtitle="Enter the code from your email and choose a new password."
+      image="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=80"
+    >
+      {success && <div className="tw-alert success">{success}</div>}
+      {resendMsg && <div className="tw-alert info">{resendMsg}</div>}
+      {error && <div className="tw-alert error">{error}</div>}
+      <form onSubmit={handleSubmit} noValidate>
+        <div className="tw-field">
+          <label htmlFor="email">Email address</label>
+          <input id="email" type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" autoComplete="email" />
         </div>
-      </div>
-    </div>
+        <div className="tw-field">
+          <label htmlFor="code">Reset code</label>
+          <input id="code" value={code} onChange={e => setCode(e.target.value)} placeholder="Code from your email" autoComplete="one-time-code" />
+        </div>
+        <div className="tw-row">
+          <div className="tw-field">
+            <label htmlFor="password">New password</label>
+            <input id="password" type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="At least 6 characters" autoComplete="new-password" />
+          </div>
+          <div className="tw-field">
+            <label htmlFor="confirm">Confirm password</label>
+            <input id="confirm" type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} placeholder="Repeat password" autoComplete="new-password" />
+          </div>
+        </div>
+        <button type="submit" className="tw-btn tw-btn-primary tw-btn-block tw-btn-lg" disabled={submitting}>
+          {submitting ? 'Resetting…' : 'Reset Password'}
+        </button>
+      </form>
+      <p className="tw-auth-switch">
+        Didn't get a code?{' '}
+        <button type="button" className="tw-link" onClick={handleResendCode} disabled={resending}>
+          {resending ? 'Sending…' : 'Resend code'}
+        </button>
+        <br />
+        <Link to="/login" className="tw-link"><i className="fa-solid fa-arrow-left" /> Back to login</Link>
+      </p>
+    </AuthLayout>
   );
 };
 

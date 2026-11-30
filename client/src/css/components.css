@@ -1,0 +1,452 @@
+/* ---------- Page banner ---------- */
+.tw-banner {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  min-height: 320px;
+  display: flex;
+  align-items: flex-end;
+}
+.tw-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.6) 100%);
+}
+.tw-banner-inner {
+  position: relative;
+  padding-top: 70px;
+  padding-bottom: 44px;
+}
+.tw-banner h1 {
+  color: #fff;
+  font-size: clamp(1.9rem, 4.4vw, 3rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+  margin: 10px 0 8px;
+}
+.tw-banner p {
+  max-width: 680px;
+  font-size: 1.05rem;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+.tw-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-family: var(--font-head);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.tw-crumbs i {
+  font-size: 0.55rem;
+  opacity: 0.8;
+}
+.tw-crumbs a:hover {
+  color: #ffd7c6;
+}
+.tw-crumbs span {
+  color: #ffd7c6;
+}
+
+/* ---------- Tour card ---------- */
+.tw-tour-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+.tw-tour-grid.three {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+.tw-tour-card {
+  background: #fff;
+  border-top: 2px solid var(--coral);
+  border-bottom: 2px solid var(--coral);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.tw-tour-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.tw-tour-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 8;
+  overflow: hidden;
+  background: #eee;
+}
+.tw-tour-grid.three .tw-tour-media {
+  aspect-ratio: 4 / 3;
+}
+.tw-tour-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+.tw-tour-card:hover .tw-tour-media img {
+  transform: scale(1.05);
+}
+.tw-tour-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 40px 20px 14px;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.72));
+  color: #fff;
+}
+.tw-tour-overlay h3 {
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.tw-tour-meta {
+  text-align: right;
+  flex-shrink: 0;
+}
+.tw-tour-meta strong {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.tw-tour-meta em {
+  font-weight: 400;
+  font-size: 0.78rem;
+}
+.tw-tour-meta .tw-stars {
+  font-size: 0.72rem;
+}
+.tw-tour-meta .tw-stars span {
+  color: #fff;
+  font-size: 0.72rem;
+}
+.tw-tour-body {
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.tw-tour-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.tw-tour-icons {
+  display: flex;
+  gap: 5px;
+}
+.tw-tour-icons span {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--coral);
+  background: var(--coral);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  box-shadow: inset 0 0 0 2px #fff;
+}
+.tw-tour-kicker {
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.tw-tour-desc {
+  font-size: 0.9rem;
+}
+
+/* ---------- Guide card ---------- */
+.tw-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.tw-guide-grid.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+.tw-guide-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-bottom: 2px solid var(--coral);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.tw-guide-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.tw-guide-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #eee;
+}
+.tw-guide-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tw-guide-exp {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: var(--coral);
+  color: #fff;
+  font-family: var(--font-head);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 3px;
+}
+.tw-guide-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.tw-guide-body h3 {
+  font-size: 1.05rem;
+}
+.tw-guide-body h3 a:hover {
+  color: var(--coral);
+}
+.tw-guide-loc {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.tw-guide-loc i {
+  color: var(--coral);
+}
+.tw-guide-desc {
+  font-size: 0.88rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tw-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tw-chips span {
+  font-size: 0.74rem;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--mint);
+  color: #2f6656;
+  font-weight: 600;
+}
+.tw-guide-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.tw-guide-price strong {
+  display: block;
+  font-family: var(--font-head);
+  color: var(--coral);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.tw-guide-price small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.tw-guide-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* ---------- Footer ---------- */
+.tw-partners {
+  background: var(--mint);
+  padding: 34px 0;
+}
+.tw-partners-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.tw-partner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #7a8580;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+}
+.tw-partner i {
+  font-size: 1.6rem;
+  color: #9aa6a0;
+}
+.tw-footer-main {
+  background: var(--footer);
+  color: #cfcfcf;
+  padding: 60px 0 46px;
+}
+.tw-footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1.3fr;
+  gap: 40px;
+}
+.tw-footer-brand p {
+  margin-top: 18px;
+  font-size: 0.9rem;
+  max-width: 280px;
+}
+.tw-footer h4 {
+  color: var(--coral);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.tw-footer-gap {
+  margin-top: 24px;
+}
+.tw-footer ul li {
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+}
+.tw-footer ul a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.tw-footer-small {
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+.tw-newsletter input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  padding: 9px 12px;
+  font-size: 0.85rem;
+  color: #333;
+  outline: none;
+}
+.tw-newsletter-names {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.tw-newsletter-email {
+  display: flex;
+}
+.tw-newsletter-email button {
+  background: var(--coral);
+  color: #fff;
+  padding: 0 16px;
+}
+.tw-newsletter-ok {
+  color: #9bd77a;
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+.tw-footer-contact i {
+  width: 20px;
+  color: #999;
+}
+.tw-socials {
+  display: flex;
+  gap: 12px;
+  font-size: 1.3rem;
+}
+.tw-socials a:hover {
+  color: var(--coral);
+}
+.tw-footer-bottom {
+  background: #1a1a1a;
+  color: #a0a0a0;
+  font-size: 0.82rem;
+  padding: 16px 0;
+}
+.tw-footer-bottom-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.tw-footer-bottom-inner div {
+  display: flex;
+  gap: 22px;
+}
+.tw-footer-bottom a:hover {
+  color: #fff;
+}
+
+@media (max-width: 1024px) {
+  .tw-guide-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .tw-tour-grid.three {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tw-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .tw-tour-grid,
+  .tw-tour-grid.three {
+    grid-template-columns: 1fr;
+  }
+  .tw-guide-grid,
+  .tw-guide-grid.three {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .tw-tour-overlay {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .tw-tour-meta {
+    text-align: left;
+  }
+  .tw-banner {
+    min-height: 260px;
+  }
+}
+@media (max-width: 520px) {
+  .tw-guide-grid,
+  .tw-guide-grid.three {
+    grid-template-columns: 1fr;
+  }
+  .tw-footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .tw-partners-inner {
+    justify-content: center;
+  }
+}
