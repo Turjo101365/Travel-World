@@ -1,26 +1,28 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import ApiClient from '../api';
 import Logo from './Logo';
-import { SITE, Stars } from './ui';
+import { SITE } from './ui';
 import './Navbar.css';
 
 interface NavbarProps {
-  /** Kept for compatibility with App.tsx; the header now has one consistent look. */
+  /** Kept for compatibility with App.tsx; the header has one consistent look. */
   theme?: 'default' | 'about' | 'dark';
 }
 
 const navLinks = [
   { name: 'Home', path: '/', end: true },
-  { name: 'Browse Tours', path: '/tourguide' },
+  { name: 'Destinations', path: '/tourguide' },
   { name: 'Our Story', path: '/about' },
   { name: 'Contact', path: '/contact' },
 ];
 
 const Navbar: React.FC<NavbarProps> = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [query, setQuery] = useState('');
+  const searchRef = useRef<HTMLInputElement>(null);
   const location = useLocation();
   const navigate = useNavigate();
   const user = ApiClient.getUser();
@@ -28,16 +30,21 @@ const Navbar: React.FC<NavbarProps> = () => {
   const isSuperAdmin = ApiClient.isSuperAdmin();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', onScroll);
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close the mobile menu and go to the top on route change.
+  // Close menus and go to the top on route change.
   useEffect(() => {
     setIsOpen(false);
+    setSearchOpen(false);
     window.scrollTo(0, 0);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (searchOpen) searchRef.current?.focus();
+  }, [searchOpen]);
 
   const handleLogout = async () => {
     const api = new ApiClient();
@@ -52,57 +59,61 @@ const Navbar: React.FC<NavbarProps> = () => {
     setQuery('');
   };
 
-  const accountLink = isSuperAdmin ? '/admin/dashboard' : isAuthenticated ? '/profile' : '/login';
+  const firstName = (user?.name || '').split(' ')[0];
 
   return (
     <header className={`tw-header ${scrolled ? 'scrolled' : ''}`}>
-      <div className="tw-container tw-header-top">
+      <div className="tw-container tw-header-row">
         <Link to={isSuperAdmin ? '/admin/dashboard' : '/'} className="tw-header-brand" aria-label="TravelWorld home">
           <Logo />
         </Link>
 
-        {!isSuperAdmin && (
-          <div className="tw-header-rating">
-            <div>
-              <strong>{SITE.rating}</strong> <Stars value={SITE.rating} label={false} />
-            </div>
-            <small>Based on {SITE.reviews} reviews</small>
-          </div>
-        )}
+        <nav className="tw-nav" aria-label="Main">
+          {isSuperAdmin ? (
+            <NavLink to="/admin/dashboard">Admin Dashboard</NavLink>
+          ) : (
+            navLinks.map(l => (
+              <NavLink key={l.path} to={l.path} end={l.end}>
+                {l.name}
+              </NavLink>
+            ))
+          )}
+        </nav>
 
-        <div className="tw-utility">
+        <div className="tw-header-actions">
           {isSuperAdmin ? (
             <>
-              <span className="tw-utility-user">
+              <span className="tw-header-user">
                 <i className="fa-solid fa-user-shield" /> {user?.name || 'Super Admin'}
               </span>
-              <button type="button" className="tw-utility-btn" onClick={handleLogout}>
-                <i className="fa-solid fa-arrow-right-from-bracket" /> Logout
+              <button type="button" className="tw-btn tw-btn-outline tw-btn-sm" onClick={handleLogout}>
+                Logout
               </button>
             </>
           ) : (
             <>
-              <Link to="/contact" className="tw-utility-btn hide-md">
-                <i className="fa-solid fa-envelope" /> Contact
+              <button
+                type="button"
+                className={`tw-icon-btn ${searchOpen ? 'active' : ''}`}
+                onClick={() => setSearchOpen(o => !o)}
+                aria-label="Search"
+                aria-expanded={searchOpen}
+              >
+                <i className="fa-solid fa-magnifying-glass" />
+              </button>
+              {isAuthenticated ? (
+                <Link to="/profile" className="tw-header-account" aria-label="My account">
+                  <span className="tw-header-avatar">{(firstName || 'T').charAt(0).toUpperCase()}</span>
+                  <span className="hide-md">{firstName || 'Account'}</span>
+                </Link>
+              ) : (
+                <Link to="/login" className="tw-header-login hide-sm">
+                  Log in
+                </Link>
+              )}
+              <Link to="/tourguide" className="tw-btn tw-btn-cobalt tw-btn-sm hide-sm">
+                Book a guide
               </Link>
-              <a href={SITE.phoneHref} className="tw-utility-btn hide-md">
-                <i className="fa-solid fa-phone" /> {SITE.phone}
-              </a>
-              <Link to={accountLink} className="tw-utility-btn icon" aria-label={isAuthenticated ? 'My profile' : 'Login'}>
-                <i className="fa-solid fa-user" />
-              </Link>
-              <form className="tw-utility-search hide-sm" onSubmit={onSearch} role="search">
-                <input
-                  type="search"
-                  placeholder="Search by city or country"
-                  value={query}
-                  onChange={e => setQuery(e.target.value)}
-                  aria-label="Search tours"
-                />
-                <button type="submit" aria-label="Search">
-                  <i className="fa-solid fa-magnifying-glass" />
-                </button>
-              </form>
             </>
           )}
           <button
@@ -118,43 +129,24 @@ const Navbar: React.FC<NavbarProps> = () => {
         </div>
       </div>
 
-      <nav className="tw-nav" aria-label="Main">
-        <div className="tw-container tw-nav-inner">
-          <ul>
-            {isSuperAdmin ? (
-              <li>
-                <NavLink to="/admin/dashboard">Admin Dashboard</NavLink>
-              </li>
-            ) : (
-              <>
-                {navLinks.map(l => (
-                  <li key={l.path}>
-                    <NavLink to={l.path} end={l.end}>
-                      {l.name}
-                    </NavLink>
-                  </li>
-                ))}
-                {isAuthenticated ? (
-                  <li>
-                    <NavLink to="/profile">My Account</NavLink>
-                  </li>
-                ) : (
-                  <>
-                    <li>
-                      <NavLink to="/login">Login</NavLink>
-                    </li>
-                    <li>
-                      <NavLink to="/signup" className="tw-nav-cta">
-                        Sign Up
-                      </NavLink>
-                    </li>
-                  </>
-                )}
-              </>
-            )}
-          </ul>
+      {!isSuperAdmin && (
+        <div className={`tw-search-pop ${searchOpen ? 'open' : ''}`}>
+          <form className="tw-container" onSubmit={onSearch} role="search">
+            <i className="fa-solid fa-magnifying-glass" />
+            <input
+              ref={searchRef}
+              type="search"
+              placeholder="Where do you want to go? Try “Tokyo” or “France”"
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+              aria-label="Search destinations"
+            />
+            <button type="submit" className="tw-btn tw-btn-primary tw-btn-sm">
+              Search
+            </button>
+          </form>
         </div>
-      </nav>
+      )}
 
       {/* Mobile drawer */}
       <div className={`tw-drawer-backdrop ${isOpen ? 'open' : ''}`} onClick={() => setIsOpen(false)} />
@@ -168,7 +160,7 @@ const Navbar: React.FC<NavbarProps> = () => {
         {!isSuperAdmin && (
           <form className="tw-drawer-search" onSubmit={onSearch} role="search">
             <i className="fa-solid fa-magnifying-glass" />
-            <input type="search" placeholder="Search by city or country" value={query} onChange={e => setQuery(e.target.value)} />
+            <input type="search" placeholder="Search destinations" value={query} onChange={e => setQuery(e.target.value)} />
           </form>
         )}
         <ul>
@@ -199,10 +191,10 @@ const Navbar: React.FC<NavbarProps> = () => {
               ) : (
                 <>
                   <li>
-                    <NavLink to="/login">Login</NavLink>
+                    <NavLink to="/login">Log in</NavLink>
                   </li>
                   <li>
-                    <NavLink to="/signup">Sign Up</NavLink>
+                    <NavLink to="/signup">Create account</NavLink>
                   </li>
                 </>
               )}
@@ -211,6 +203,9 @@ const Navbar: React.FC<NavbarProps> = () => {
         </ul>
         {!isSuperAdmin && (
           <div className="tw-drawer-foot">
+            <Link to="/tourguide" className="tw-btn tw-btn-cobalt tw-btn-block">
+              Book a guide
+            </Link>
             <a href={SITE.phoneHref}>
               <i className="fa-solid fa-phone" /> {SITE.phone}
             </a>
