@@ -3,20 +3,22 @@
    =========================================================== */
 
 :root {
-  --coral: #f26b3a;
-  --coral-dark: #d9531f;
-  --coral-soft: #fdeee7;
-  --green: #5c9b3b;
-  --green-dark: #467a2c;
-  --ink: #3d3d3d;
-  --text: #555b61;
-  --muted: #8a9096;
-  --line: #e7e7e7;
+  --coral: #c4552e;
+  --coral-dark: #9e4022;
+  --coral-soft: #f6e4da;
+  --green: #1f4bb0;
+  --green-dark: #183a8a;
+  --ink: #2e2a26;
+  --text: #5a5249;
+  --muted: #8c8174;
+  --line: #e6dccb;
   --bg: #ffffff;
-  --bg-soft: #f7f7f5;
-  --mint: #eef6f4;
-  --footer: #232323;
-  --star: #f5a623;
+  --bg-soft: #f5ede0;
+  --mint: #efe4d1;
+  --footer: #0f2350;
+  --cobalt-deep: #0f2350;
+  --sand-dark: #b9a684;
+  --star: #e3a21a;
   --radius: 4px;
   --shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
   --shadow-lg: 0 18px 40px -18px rgba(0, 0, 0, 0.35);
@@ -116,7 +118,7 @@ h4 {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.02em;
-  color: #5a5a5a;
+  color: #4a3f35;
   margin-bottom: 14px;
 }
 .tw-section-sub {
@@ -228,7 +230,7 @@ h4 {
 .tw-field textarea {
   width: 100%;
   padding: 11px 14px;
-  border: 1px solid #d7d7d7;
+  border: 1px solid #d8cdbb;
   border-radius: var(--radius);
   background: #fff;
   outline: none;
@@ -239,7 +241,7 @@ h4 {
 .tw-field textarea:focus,
 .tw-input:focus {
   border-color: var(--coral);
-  box-shadow: 0 0 0 3px rgba(242, 107, 58, 0.15);
+  box-shadow: 0 0 0 3px rgba(196, 85, 46, 0.15);
 }
 .tw-field input:disabled {
   background: var(--bg-soft);
@@ -296,9 +298,9 @@ h4 {
   color: #8e2b20;
 }
 .tw-alert.success {
-  background: #edf7e8;
+  background: #e3eafa;
   border-color: var(--green);
-  color: #2f5a1c;
+  color: #183a8a;
 }
 .tw-alert.info {
   background: var(--coral-soft);
@@ -332,7 +334,7 @@ h4 {
   margin-bottom: 18px;
 }
 .tw-skeleton {
-  background: linear-gradient(90deg, #f0f0f0 25%, #f8f8f8 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, #efe6d8 25%, #f8f2e8 50%, #efe6d8 75%);
   background-size: 200% 100%;
   animation: tw-shimmer 1.4s infinite;
 }

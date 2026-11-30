@@ -76,11 +76,12 @@ export const PageBanner: React.FC<BannerProps> = ({ title, subtitle, image, crum
 
 /* ---------- Tour (destination) card ---------- */
 
-export const TourCard: React.FC<{ destination: TourDestinationSummary }> = ({ destination: d }) => {
+export const TourCard: React.FC<{ destination: TourDestinationSummary; wide?: boolean }> = ({ destination: d, wide = false }) => {
   const days = daysOf(d.duration);
   const to = `/destinations/${d.slug}`;
   return (
-    <article className="tw-tour-card">
+    <article className={`tw-tour-card ${wide ? 'wide' : ''}`}>
+      {wide && <span className="tw-ribbon">Featured Trip</span>}
       <Link to={to} className="tw-tour-media">
         <img src={d.image} alt={d.title} loading="lazy" />
         <div className="tw-tour-overlay">
@@ -106,7 +107,14 @@ export const TourCard: React.FC<{ destination: TourDestinationSummary }> = ({ de
           Guided City Tour in {d.country}
           {d.guides_count ? ` · ${d.guides_count} local guides` : ''}
         </p>
-        <p className="tw-tour-desc">{d.short_description}</p>
+        <p className="tw-tour-desc">{wide ? d.description || d.short_description : d.short_description}</p>
+        {wide && (
+          <ul className="tw-tour-facts">
+            <li><i className="fa-regular fa-calendar" /> {d.duration}</li>
+            <li><i className="fa-solid fa-location-dot" /> {d.location_label}</li>
+            <li><i className="fa-solid fa-user-group" /> {d.guides_count || 0} local guides</li>
+          </ul>
+        )}
       </div>
     </article>
   );

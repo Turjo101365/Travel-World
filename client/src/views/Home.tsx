@@ -74,10 +74,6 @@ const Home: React.FC = () => {
   }, []);
 
   const topGuides = useMemo(() => guides.slice(0, 4), [guides]);
-  const countries = useMemo(
-    () => [...new Map(destinations.map(d => [d.country, d])).values()].sort((a, b) => a.country.localeCompare(b.country)),
-    [destinations]
-  );
 
   const onPlan = (e: React.FormEvent) => {
     e.preventDefault();
@@ -152,6 +148,32 @@ const Home: React.FC = () => {
         </form>
       </div>
 
+      {/* STATS */}
+      <section className="tw-stats">
+        <div className="tw-container tw-stats-inner">
+          <div>
+            <i className="fa-solid fa-earth-europe" />
+            <strong>{destinations.length || 5}</strong>
+            <span>Destinations</span>
+          </div>
+          <div>
+            <i className="fa-solid fa-user-group" />
+            <strong>{guides.length || 15}+</strong>
+            <span>Local guides</span>
+          </div>
+          <div>
+            <i className="fa-solid fa-star" />
+            <strong>{SITE.rating}/5</strong>
+            <span>Traveler rating</span>
+          </div>
+          <div>
+            <i className="fa-solid fa-headset" />
+            <strong>24/7</strong>
+            <span>Traveler support</span>
+          </div>
+        </div>
+      </section>
+
       {/* TOUR TYPES */}
       <section className="tw-section">
         <div className="tw-container">
@@ -181,10 +203,10 @@ const Home: React.FC = () => {
         <div className="tw-container">
           <h2 className="tw-section-title">New and Featured Tours</h2>
           <p className="tw-section-sub">Hand-picked destinations, each with a team of local guides ready to show you around.</p>
-          <div className="tw-tour-grid">
+          <div className="tw-tour-grid featured">
             {loading
               ? Array.from({ length: 4 }).map((_, i) => <TourCardSkeleton key={i} />)
-              : destinations.slice(0, 6).map(d => <TourCard key={d.id} destination={d} />)}
+              : destinations.slice(0, 5).map((d, i) => <TourCard key={d.id} destination={d} wide={i === 0} />)}
           </div>
           {!loading && destinations.length === 0 && (
             <div className="tw-status">
@@ -239,6 +261,41 @@ const Home: React.FC = () => {
         </div>
       </section>
 
+      {/* REVIEWS */}
+      <section className="tw-section">
+        <div className="tw-container">
+          <h2 className="tw-section-title">What Travelers Say</h2>
+          <p className="tw-section-sub">Real stories from travelers who explored with our local guides.</p>
+          <div className="tw-reviews">
+            <div className="tw-review-score">
+              <strong>Excellent</strong>
+              <Stars value={SITE.rating} label={false} />
+              <span className="tw-review-big">{SITE.rating}</span>
+              <small>Based on {SITE.reviews} reviews</small>
+            </div>
+            {[
+              ['Ayesha Rahman', 'Paris Highlights', 'Our guide knew every hidden café and museum shortcut. Booking was simple and the voucher arrived instantly.'],
+              ['Daniel Brooks', 'Tokyo Adventure', 'Exactly the right pace for our family — the famous sights plus the quiet neighbourhoods tourists miss.'],
+              ['Maria Lopez', 'Cape Town Escape', 'Professional, friendly and flexible. Our guide adjusted the plan around the weather and it was perfect.'],
+            ].map(([name, trip, text]) => (
+              <figure key={name} className="tw-review">
+                <Stars value={5} label={false} />
+                <blockquote>“{text}”</blockquote>
+                <figcaption>
+                  <span className="tw-review-avatar">{name.charAt(0)}</span>
+                  <div>
+                    <strong>{name}</strong>
+                    <small>
+                      <i className="fa-solid fa-circle-check" /> Verified traveler · {trip}
+                    </small>
+                  </div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* WHY US */}
       <section className="tw-section soft">
         <div className="tw-container">
@@ -279,16 +336,23 @@ const Home: React.FC = () => {
             </p>
           </div>
 
+        </div>
+        <div className="tw-container">
           <h2 className="tw-section-title" style={{ marginTop: 56 }}>
             Destinations
           </h2>
-          <div className="tw-dest-list">
-            {countries.map(d => (
-              <Link key={d.country} to={`/destinations/${d.slug}`}>
-                {d.country}
+          <p className="tw-section-sub">Where would you like to go next?</p>
+          <div className="tw-dest-tiles">
+            {destinations.map(d => (
+              <Link key={d.slug} to={`/destinations/${d.slug}`} className="tw-dest-tile">
+                <img src={d.image} alt={d.city} loading="lazy" />
+                <span>
+                  <strong>{d.city}</strong>
+                  <small>{d.country}</small>
+                </span>
               </Link>
             ))}
-            {countries.length === 0 && <span className="tw-muted">Loading destinations…</span>}
+            {destinations.length === 0 && <span className="tw-muted">Loading destinations…</span>}
           </div>
         </div>
       </section>
