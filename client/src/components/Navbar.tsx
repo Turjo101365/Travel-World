@@ -1,17 +1,26 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import ApiClient from '../api';
+import Logo from './Logo';
+import { SITE, Stars } from './ui';
 import './Navbar.css';
 
 interface NavbarProps {
+  /** Kept for compatibility with App.tsx; the header now has one consistent look. */
   theme?: 'default' | 'about' | 'dark';
 }
 
-const Navbar: React.FC<NavbarProps> = ({ theme = 'default' }) => {
+const navLinks = [
+  { name: 'Home', path: '/', end: true },
+  { name: 'Browse Tours', path: '/tourguide' },
+  { name: 'Our Story', path: '/about' },
+  { name: 'Contact', path: '/contact' },
+];
+
+const Navbar: React.FC<NavbarProps> = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [clickedLink, setClickedLink] = useState<string | null>(null);
+  const [query, setQuery] = useState('');
   const location = useLocation();
   const navigate = useNavigate();
   const user = ApiClient.getUser();
@@ -19,38 +28,16 @@ const Navbar: React.FC<NavbarProps> = ({ theme = 'default' }) => {
   const isSuperAdmin = ApiClient.isSuperAdmin();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close mobile menu on route change
+  // Close the mobile menu and go to the top on route change.
   useEffect(() => {
     setIsOpen(false);
-  }, [location]);
-
-  // Reset clicked state after animation
-  useEffect(() => {
-    if (clickedLink) {
-      const timer = setTimeout(() => {
-        setClickedLink(null);
-      }, 300);
-      return () => clearTimeout(timer);
-    }
-  }, [clickedLink]);
-
-  const handleLinkClick = (linkName: string) => {
-    setClickedLink(linkName);
-  };
-
-  const navLinks = [
-    { name: 'Home', path: '/', className: 'home-link' },
-    { name: 'About Us', path: '/about', className: 'about-link' },
-    { name: 'Tour Guide', path: '/tourguide', className: 'tour-link' },
-    { name: 'Contact', path: '/contact', className: 'contact-link' },
-  ];
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
 
   const handleLogout = async () => {
     const api = new ApiClient();
@@ -58,248 +45,182 @@ const Navbar: React.FC<NavbarProps> = ({ theme = 'default' }) => {
     navigate('/login', { replace: true });
   };
 
-  const navbarClass = `modern-navbar ${scrolled ? 'scrolled' : ''} ${theme === 'about' ? 'theme-about' : ''} ${theme === 'dark' ? 'theme-dark' : ''}`;
+  const onSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = query.trim();
+    navigate(q ? `/tourguide?q=${encodeURIComponent(q)}` : '/tourguide');
+    setQuery('');
+  };
+
+  const accountLink = isSuperAdmin ? '/admin/dashboard' : isAuthenticated ? '/profile' : '/login';
 
   return (
-    <motion.nav
-      className={navbarClass}
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
-    >
-      <div className="navbar-container">
-        {/* Logo */}
-        <motion.div
-          className="navbar-logo"
-          whileHover={{ scale: 1.05 }}
-          transition={{ duration: 0.2 }}
-        >
-          <Link to={isSuperAdmin ? '/admin/dashboard' : '/'}>
-            <span className="logo-icon">🌍</span>
-            <span className="logo-text">
-              <span className="logo-travel">Travel</span>
-              <span className="logo-world">World</span>
-            </span>
-          </Link>
-        </motion.div>
+    <header className={`tw-header ${scrolled ? 'scrolled' : ''}`}>
+      <div className="tw-container tw-header-top">
+        <Link to={isSuperAdmin ? '/admin/dashboard' : '/'} className="tw-header-brand" aria-label="TravelWorld home">
+          <Logo />
+        </Link>
 
-        {/* Desktop Navigation */}
-        <ul className="navbar-links">
+        {!isSuperAdmin && (
+          <div className="tw-header-rating">
+            <div>
+              <strong>{SITE.rating}</strong> <Stars value={SITE.rating} label={false} />
+            </div>
+            <small>Based on {SITE.reviews} reviews</small>
+          </div>
+        )}
+
+        <div className="tw-utility">
           {isSuperAdmin ? (
             <>
-              <motion.li
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.1 }}
-              >
-                <Link
-                  to="/admin/dashboard"
-                  className={`admin-link ${location.pathname.startsWith('/admin') ? 'active' : ''}`}
-                  onClick={() => handleLinkClick('Admin Dashboard')}
-                >
-                  Admin Dashboard
-                </Link>
-              </motion.li>
-              <motion.li
-                className="admin-profile-chip"
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.2 }}
-              >
-                <span>Super Admin</span>
-                <strong>{user?.name || 'Travel World Super Admin'}</strong>
-              </motion.li>
-              <motion.li
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.3 }}
-              >
-                <button type="button" className="admin-logout-btn" onClick={handleLogout}>
-                  Logout
-                </button>
-              </motion.li>
+              <span className="tw-utility-user">
+                <i className="fa-solid fa-user-shield" /> {user?.name || 'Super Admin'}
+              </span>
+              <button type="button" className="tw-utility-btn" onClick={handleLogout}>
+                <i className="fa-solid fa-arrow-right-from-bracket" /> Logout
+              </button>
             </>
           ) : (
             <>
-          {navLinks.map((link, index) => (
-            <motion.li
-              key={link.name}
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.1 + index * 0.1 }}
-            >
-              <Link
-                to={link.path}
-                className={`${link.className} ${location.pathname === link.path ? 'active' : ''} ${clickedLink === link.name ? 'clicked' : ''}`}
-                onClick={() => handleLinkClick(link.name)}
-              >
-                {link.name}
-                <span className="link-underline"></span>
+              <Link to="/contact" className="tw-utility-btn hide-md">
+                <i className="fa-solid fa-envelope" /> Contact
               </Link>
-            </motion.li>
-          ))}
-          {!isAuthenticated ? (
-            <>
-              <motion.li
-                className="login-link"
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.5 }}
-              >
-                <Link 
-                  to="/login" 
-                  className={`login-link ${clickedLink === 'Login' ? 'clicked' : ''}`}
-                  onClick={() => handleLinkClick('Login')}
-                >
-                  Login
-                </Link>
-              </motion.li>
-              <motion.li
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.6 }}
-              >
-                <Link 
-                  to="/signup" 
-                  className={`register-btn ${clickedLink === 'Register' ? 'clicked' : ''}`}
-                  onClick={() => handleLinkClick('Register')}
-                >
-                  Register
-                </Link>
-              </motion.li>
+              <a href={SITE.phoneHref} className="tw-utility-btn hide-md">
+                <i className="fa-solid fa-phone" /> {SITE.phone}
+              </a>
+              <Link to={accountLink} className="tw-utility-btn icon" aria-label={isAuthenticated ? 'My profile' : 'Login'}>
+                <i className="fa-solid fa-user" />
+              </Link>
+              <form className="tw-utility-search hide-sm" onSubmit={onSearch} role="search">
+                <input
+                  type="search"
+                  placeholder="Search by city or country"
+                  value={query}
+                  onChange={e => setQuery(e.target.value)}
+                  aria-label="Search tours"
+                />
+                <button type="submit" aria-label="Search">
+                  <i className="fa-solid fa-magnifying-glass" />
+                </button>
+              </form>
             </>
-          ) : null}
-          <motion.li
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.65 }}
+          )}
+          <button
+            className={`tw-burger ${isOpen ? 'active' : ''}`}
+            onClick={() => setIsOpen(o => !o)}
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isOpen}
           >
-            <Link 
-              to="/profile" 
-              className={`profile-btn ${clickedLink === 'Profile' ? 'clicked' : ''}`}
-              onClick={() => handleLinkClick('Profile')}
-            >
-              👤 Profile
-            </Link>
-          </motion.li>
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
+      </div>
+
+      <nav className="tw-nav" aria-label="Main">
+        <div className="tw-container tw-nav-inner">
+          <ul>
+            {isSuperAdmin ? (
+              <li>
+                <NavLink to="/admin/dashboard">Admin Dashboard</NavLink>
+              </li>
+            ) : (
+              <>
+                {navLinks.map(l => (
+                  <li key={l.path}>
+                    <NavLink to={l.path} end={l.end}>
+                      {l.name}
+                    </NavLink>
+                  </li>
+                ))}
+                {isAuthenticated ? (
+                  <li>
+                    <NavLink to="/profile">My Account</NavLink>
+                  </li>
+                ) : (
+                  <>
+                    <li>
+                      <NavLink to="/login">Login</NavLink>
+                    </li>
+                    <li>
+                      <NavLink to="/signup" className="tw-nav-cta">
+                        Sign Up
+                      </NavLink>
+                    </li>
+                  </>
+                )}
+              </>
+            )}
+          </ul>
+        </div>
+      </nav>
+
+      {/* Mobile drawer */}
+      <div className={`tw-drawer-backdrop ${isOpen ? 'open' : ''}`} onClick={() => setIsOpen(false)} />
+      <aside className={`tw-drawer ${isOpen ? 'open' : ''}`} aria-hidden={!isOpen}>
+        <div className="tw-drawer-head">
+          <Logo />
+          <button onClick={() => setIsOpen(false)} aria-label="Close menu">
+            <i className="fa-solid fa-xmark" />
+          </button>
+        </div>
+        {!isSuperAdmin && (
+          <form className="tw-drawer-search" onSubmit={onSearch} role="search">
+            <i className="fa-solid fa-magnifying-glass" />
+            <input type="search" placeholder="Search by city or country" value={query} onChange={e => setQuery(e.target.value)} />
+          </form>
+        )}
+        <ul>
+          {isSuperAdmin ? (
+            <>
+              <li>
+                <NavLink to="/admin/dashboard">Admin Dashboard</NavLink>
+              </li>
+              <li>
+                <button type="button" onClick={handleLogout}>
+                  Logout
+                </button>
+              </li>
+            </>
+          ) : (
+            <>
+              {navLinks.map(l => (
+                <li key={l.path}>
+                  <NavLink to={l.path} end={l.end}>
+                    {l.name}
+                  </NavLink>
+                </li>
+              ))}
+              {isAuthenticated ? (
+                <li>
+                  <NavLink to="/profile">My Account</NavLink>
+                </li>
+              ) : (
+                <>
+                  <li>
+                    <NavLink to="/login">Login</NavLink>
+                  </li>
+                  <li>
+                    <NavLink to="/signup">Sign Up</NavLink>
+                  </li>
+                </>
+              )}
             </>
           )}
         </ul>
-
-        {/* Mobile Hamburger */}
-        <motion.button
-          className={`hamburger ${isOpen ? 'active' : ''}`}
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label={isOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={isOpen}
-          whileTap={{ scale: 0.95 }}
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </motion.button>
-      </div>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            className="mobile-menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            <ul className="mobile-links">
-              {isSuperAdmin ? (
-                <>
-                  <motion.li
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.1 }}
-                  >
-                    <Link to="/admin/dashboard" className="admin-link" onClick={() => handleLinkClick('Admin Dashboard')}>
-                      Admin Dashboard
-                    </Link>
-                  </motion.li>
-                  <motion.li
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.2 }}
-                  >
-                    <button type="button" className="admin-logout-btn mobile-admin-logout" onClick={handleLogout}>
-                      Logout
-                    </button>
-                  </motion.li>
-                </>
-              ) : (
-                <>
-              {navLinks.map((link, index) => (
-                <motion.li
-                  key={link.name}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                >
-                  <Link
-                    to={link.path}
-                    className={`${link.className} ${location.pathname === link.path ? 'active' : ''}`}
-                    onClick={() => handleLinkClick(link.name)}
-                  >
-                    {link.name}
-                  </Link>
-                </motion.li>
-              ))}
-              {!isAuthenticated ? (
-                <>
-                  <motion.li
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.4 }}
-                  >
-                    <Link 
-                      to="/login" 
-                      className="login-link"
-                      onClick={() => handleLinkClick('Login')}
-                    >
-                      Login
-                    </Link>
-                  </motion.li>
-                  <motion.li
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.5 }}
-                  >
-                    <Link 
-                      to="/signup" 
-                      className="register-btn"
-                      onClick={() => handleLinkClick('Register')}
-                    >
-                      Register
-                    </Link>
-                  </motion.li>
-                </>
-              ) : null}
-              <motion.li
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.55 }}
-              >
-                <Link 
-                  to="/profile" 
-                  className="profile-btn"
-                  onClick={() => handleLinkClick('Profile')}
-                >
-                  👤 Profile
-                </Link>
-              </motion.li>
-                </>
-              )}
-            </ul>
-          </motion.div>
+        {!isSuperAdmin && (
+          <div className="tw-drawer-foot">
+            <a href={SITE.phoneHref}>
+              <i className="fa-solid fa-phone" /> {SITE.phone}
+            </a>
+            <a href={`mailto:${SITE.email}`}>
+              <i className="fa-solid fa-envelope" /> {SITE.email}
+            </a>
+          </div>
         )}
-      </AnimatePresence>
-    </motion.nav>
+      </aside>
+    </header>
   );
 };
 

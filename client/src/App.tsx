@@ -11,6 +11,7 @@ import ResetPassword from './views/reset-password';
 import ForgotPassword from './views/forgot-password';
 import Profile from './views/profile';
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 import PaymentIntegration from './views/PaymentIntegration';
 import ProtectedRoute from './ProtectedRoute';  
 import AdminRoute from './AdminRoute';
@@ -68,6 +69,7 @@ function App() {
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
         </Route>
       </Routes>
+      {!location.pathname.startsWith('/admin') && <Footer />}
 
       <Toaster
         position="top-center"
