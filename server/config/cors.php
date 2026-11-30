@@ -47,10 +47,14 @@ return [
         )
     ),
 
+    // preg_match() needs delimiters: wrap each pattern unless it already has them.
     'allowed_origins_patterns' => array_values(
         array_unique(
-            array_filter(
-                array_merge($defaultOriginPatterns, $frontendOriginPatterns)
+            array_map(
+                static fn (string $pattern) => preg_match('/^([#~\/]).*\1[a-z]*$/i', $pattern) ? $pattern : '#' . $pattern . '#i',
+                array_filter(
+                    array_merge($defaultOriginPatterns, $frontendOriginPatterns)
+                )
             )
         )
     ),
