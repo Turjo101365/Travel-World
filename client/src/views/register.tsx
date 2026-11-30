@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import '../css/register.css';
 import ApiClient from '../api';
+import AuthLayout from '../components/AuthLayout';
 
 const Register: React.FC = () => {
   const navigate = useNavigate();
@@ -97,173 +96,70 @@ const Register: React.FC = () => {
   };
 
   return (
-    <div className="auth-background">
-      {/* Background Image with zoom animation - Beach Theme for Register */}
-      <div className="auth-background-image"></div>
-      
-      {/* Overlay for readability */}
-      <div className="auth-background-overlay"></div>
-      
-      {/* Floating travel elements - Beach themed */}
-      <div className="travel-elements">
-        <span>✈️</span>
-        <span>🌍</span>
-        <span>🏝️</span>
-        <span>⛵</span>
-        <span>🌅</span>
-      </div>
-      
-      {/* Centered Form Container */}
-      <motion.div 
-        className="auth-container"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5 }}
-      >
-        <motion.div 
-          className="auth-right"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <div className="form-box">
-            <motion.div
-              initial={{ opacity: 0, y: -15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-            >
-              <h2>Create Account 🌟</h2>
-              <p className="subtitle">Register to start your journey</p>
-            </motion.div>
-
-            {success && <motion.div 
-              className="alert success"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-            >{success}</motion.div>}
-          
-            {error && <motion.div 
-              className="alert error"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-            >{error}</motion.div>}
-
-            <form onSubmit={handleSubmit}>
-              <motion.div 
-                className={`form-group ${errors.name ? 'has-error' : ''}`}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.3 }}
-              >
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Enter your full name"
-                  className={errors.name ? 'error' : ''}
-                  id="register-name"
-                />
-                <label htmlFor="register-name">Full Name</label>
-                <span className="input-icon">👤</span>
-                {errors.name && <small className="error-text">{errors.name}</small>}
-              </motion.div>
-
-              <motion.div 
-                className={`form-group ${errors.email ? 'has-error' : ''}`}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.35 }}
-              >
-                <input 
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="Enter your email"
-                  className={errors.email ? 'error' : ''}
-                  id="register-email"
-                />
-                <label htmlFor="register-email">Email Address</label>
-                <span className="input-icon">📧</span>
-                {errors.email && <small className="error-text">{errors.email}</small>}
-              </motion.div>
-
-              <motion.div 
-                className={`form-group password-group ${errors.password ? 'has-error' : ''}`}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.45 }}
-              >
-                <input 
-                  type={showPassword ? "text" : "password"}
-                  name="password"
-                  value={formData.password}
-                  onChange={handleChange}
-                  placeholder="Create a password"
-                  className={errors.password ? 'error' : ''}
-                  id="register-password"
-                />
-                <label htmlFor="register-password">Password</label>
-                <span className="input-icon">🔒</span>
-                <span className="toggle-password" onClick={() => setShowPassword(!showPassword)}>
-                  {showPassword ? '👁️' : '👁️‍🗨️'}
-                </span>
-                {errors.password && <small className="error-text">{errors.password}</small>}
-              </motion.div>
-
-              <motion.div 
-                className={`form-group password-group ${errors.passwordConfirmation ? 'has-error' : ''}`}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.6 }}
-              >
-                <input 
-                  type={showConfirmPassword ? "text" : "password"}
-                  name="passwordConfirmation"
-                  value={formData.passwordConfirmation}
-                  onChange={handleChange}
-                  placeholder="Confirm your password"
-                  className={errors.passwordConfirmation ? 'error' : ''}
-                  id="register-confirm-password"
-                />
-                <label htmlFor="register-confirm-password">Confirm Password</label>
-                <span className="input-icon">🔒</span>
-                <span className="toggle-password" onClick={() => setShowConfirmPassword(!showConfirmPassword)}>
-                  {showConfirmPassword ? '👁️' : '👁️‍🗨️'}
-                </span>
-                {errors.passwordConfirmation && <small className="error-text">{errors.passwordConfirmation}</small>}
-              </motion.div>
-
-              <motion.button 
-                type="submit" 
-                className="btn-login"
-                disabled={loading}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.7 }}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                {loading ? 'Registering...' : 'Register'}
-              </motion.button>
-            </form>
-
-            <motion.div 
-              className="bottom-text"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.75 }}
-            >
-              <p>Already have an account? <Link to="/login">Login</Link></p>
-              <Link to="/" className="back-home">← Back to Homepage</Link>
-            </motion.div>
-
+    <AuthLayout
+      title="Create your account"
+      subtitle="Join TravelWorld to book guides and keep all your trips in one place."
+      image="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1400&q=80"
+    >
+      {success && <div className="tw-alert success">{success}</div>}
+      {error && <div className="tw-alert error">{error}</div>}
+      <form onSubmit={handleSubmit} noValidate>
+        <div className={`tw-field ${errors.name ? 'has-error' : ''}`}>
+          <label htmlFor="name">Full name</label>
+          <input id="name" name="name" value={formData.name} onChange={handleChange} placeholder="Your full name" autoComplete="name" />
+          {errors.name && <span className="tw-error">{errors.name}</span>}
+        </div>
+        <div className={`tw-field ${errors.email ? 'has-error' : ''}`}>
+          <label htmlFor="email">Email address</label>
+          <input id="email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="you@example.com" autoComplete="email" />
+          {errors.email && <span className="tw-error">{errors.email}</span>}
+        </div>
+        <div className="tw-row">
+          <div className={`tw-field ${errors.password ? 'has-error' : ''}`}>
+            <label htmlFor="password">Password</label>
+            <div className="tw-input-wrap">
+              <input
+                id="password"
+                name="password"
+                type={showPassword ? 'text' : 'password'}
+                value={formData.password}
+                onChange={handleChange}
+                placeholder="At least 6 characters"
+                autoComplete="new-password"
+              />
+              <button type="button" className="tw-peek" onClick={() => setShowPassword(!showPassword)} aria-label="Show password">
+                <i className={`fa-regular ${showPassword ? 'fa-eye-slash' : 'fa-eye'}`} />
+              </button>
+            </div>
+            {errors.password && <span className="tw-error">{errors.password}</span>}
           </div>
-        </motion.div>
-      </motion.div>
-
-    </div>
+          <div className={`tw-field ${errors.passwordConfirmation ? 'has-error' : ''}`}>
+            <label htmlFor="passwordConfirmation">Confirm password</label>
+            <div className="tw-input-wrap">
+              <input
+                id="passwordConfirmation"
+                name="passwordConfirmation"
+                type={showConfirmPassword ? 'text' : 'password'}
+                value={formData.passwordConfirmation}
+                onChange={handleChange}
+                placeholder="Repeat password"
+                autoComplete="new-password"
+              />
+              <button type="button" className="tw-peek" onClick={() => setShowConfirmPassword(!showConfirmPassword)} aria-label="Show password">
+                <i className={`fa-regular ${showConfirmPassword ? 'fa-eye-slash' : 'fa-eye'}`} />
+              </button>
+            </div>
+            {errors.passwordConfirmation && <span className="tw-error">{errors.passwordConfirmation}</span>}
+          </div>
+        </div>
+        <button type="submit" className="tw-btn tw-btn-primary tw-btn-block tw-btn-lg" disabled={loading}>
+          {loading ? 'Creating account…' : 'Create Account'}
+        </button>
+      </form>
+      <p className="tw-auth-switch">
+        Already have an account? <Link to="/login" className="tw-link">Log in</Link>
+      </p>
+    </AuthLayout>
   );
 };
 
