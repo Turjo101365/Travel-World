@@ -1,32 +1,34 @@
+# Render Blueprint: one Docker web service serving the React site and the Laravel API.
+# The database is a PostgreSQL connection string; DB_SCHEMA keeps Travel-World's tables
+# in their own schema so the database can be shared with another app.
 services:
-  - type: web_service
-    name: travel-world-backend
-    env: php
-    phpVersion: 8.4
-    region: oregon
+  - type: web
+    name: travelworld
+    runtime: docker
     plan: free
-    branch: main
-    root: server
-    buildCommand: composer install --no-interaction --prefer-dist --optimize-autoloader
-    startCommand: php artisan serve --host=0.0.0.0 --port=$PORT
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/destinations
     envVars:
       - key: APP_ENV
         value: production
       - key: APP_DEBUG
         value: 'false'
-      - key: APP_URL
-        value: 'https://travel-world-o473.onrender.com'
-      - key: FRONTEND_URL
-        value: 'https://<YOUR-VERCEL-APP>.vercel.app'
-      - key: FRONTEND_URLS
-        value: 'https://<YOUR-VERCEL-APP>.vercel.app'
-      - key: DB_HOST
-        value: '<YOUR_DB_HOST>'
-      - key: DB_PORT
-        value: '3306'
-      - key: DB_DATABASE
-        value: '<YOUR_DB_NAME>'
-      - key: DB_USERNAME
-        value: '<YOUR_DB_USERNAME>'
-      - key: DB_PASSWORD
-        value: '<YOUR_DB_PASSWORD>'
+      - key: APP_KEY
+        sync: false        # base64:... (php artisan key:generate --show)
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DATABASE_URL
+        sync: false        # PostgreSQL connection string
+      - key: DB_SCHEMA
+        value: travelworld
+      - key: SUPER_ADMIN_EMAIL
+        value: admin@travelworld.com
+      - key: SUPER_ADMIN_PASSWORD
+        generateValue: true
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: MAIL_MAILER
+        value: log

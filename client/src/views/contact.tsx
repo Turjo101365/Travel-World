@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import '../css/contact.css'; // CSS import
 import ApiClient from '../api';
+import { PageBanner, SITE } from '../components/ui';
 import { secrets } from '../secrets';
 
 const Contact: React.FC = () => {
@@ -50,78 +50,89 @@ const Contact: React.FC = () => {
   };
 
   return (
-    <div className="contact-container">
+    <div className="tw-contact-page">
+      <PageBanner
+        title="Contact Us"
+        subtitle="Questions about a destination, a guide or a booking? Our travel team is here to help."
+        image="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1920&q=80"
+      />
 
-      {/* LEFT SIDE */}
-      <div className="contact-left">
-        <h1>Contact TravelWorld ✈️</h1>
-        <p>
-          Have questions about destinations, bookings or tour guides?  
-          We're here to help you plan your perfect journey.
-        </p>
+      <section className="tw-section">
+        <div className="tw-container tw-contact-grid">
+          <div className="tw-contact-info">
+            <h2 className="tw-h2">Get in touch</h2>
+            <p>We usually reply within one business day. For urgent help during a trip, please call us.</p>
+            <ul>
+              <li>
+                <span><i className="fa-solid fa-phone" /></span>
+                <div>
+                  <strong>Call us</strong>
+                  <a href={SITE.phoneHref}>{SITE.phone}</a>
+                </div>
+              </li>
+              <li>
+                <span><i className="fa-solid fa-envelope" /></span>
+                <div>
+                  <strong>Email</strong>
+                  <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                </div>
+              </li>
+              <li>
+                <span><i className="fa-solid fa-location-dot" /></span>
+                <div>
+                  <strong>Office</strong>
+                  <p>Dhaka, Bangladesh</p>
+                </div>
+              </li>
+              <li>
+                <span><i className="fa-regular fa-clock" /></span>
+                <div>
+                  <strong>Support hours</strong>
+                  <p>24/7 for travelers on a trip</p>
+                </div>
+              </li>
+            </ul>
+          </div>
 
-        <div className="contact-info">
-          📧 Email: support@travelworld.com <br />
-          📞 Phone: +880 1234-567890 <br />
-          📍 Location: Dhaka, Bangladesh
-        </div>
-
-        <a href="/" className="btn-home">← Back to Homepage</a>
-      </div>
-
-      {/* RIGHT SIDE */}
-      <div className="contact-right">
-        <div className="form-box">
-          <h2>Send Us a Message</h2>
-          <p>We’ll get back to you as soon as possible.</p>
-
-          {success && <div className="alert success">{success}</div>}
-          {error && <div className="alert error">{error}</div>}
-
-          <form onSubmit={handleSubmit}>
-            <div className="form-group">
-              <label>Your Name</label>
-              <input
-                type="text"
-                name="name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                maxLength={255}
-                required
-              />
+          <form className="tw-card tw-contact-form" onSubmit={handleSubmit}>
+            <h3>Send us a message</h3>
+            {success && <div className="tw-alert success">{success}</div>}
+            {error && <div className="tw-alert error">{error}</div>}
+            <div className="tw-row">
+              <div className="tw-field">
+                <label htmlFor="c-name">Your name</label>
+                <input id="c-name" value={name} onChange={e => setName(e.target.value)} placeholder="Full name" required />
+              </div>
+              <div className="tw-field">
+                <label htmlFor="c-email">Your email</label>
+                <input id="c-email" type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" required />
+              </div>
             </div>
-
-            <div className="form-group">
-              <label>Your Email</label>
-              <input
-                type="email"
-                name="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                maxLength={255}
-                required
-              />
-            </div>
-
-            <div className="form-group">
-              <label>Your Message</label>
+            <div className="tw-field">
+              <label htmlFor="c-message">Message</label>
               <textarea
-                name="message"
+                id="c-message"
+                rows={6}
                 value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                maxLength={2000}
+                onChange={e => setMessage(e.target.value)}
+                placeholder="Tell us about your trip or question"
                 required
-              ></textarea>
+              />
             </div>
-
-            <button type="submit" className="btn-submit" disabled={submitting}>
-              {submitting ? 'Sending...' : 'Send Message'}
+            <button type="submit" className="tw-btn tw-btn-primary tw-btn-lg" disabled={submitting}>
+              <i className="fa-regular fa-paper-plane" /> {submitting ? 'Sending…' : 'Send Message'}
             </button>
           </form>
-
         </div>
-      </div>
+      </section>
 
+      <div className="tw-map">
+        <iframe
+          title="TravelWorld office"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=90.36%2C23.72%2C90.43%2C23.80&layer=mapnik&marker=23.7808%2C90.4070"
+          loading="lazy"
+        />
+      </div>
     </div>
   );
 };

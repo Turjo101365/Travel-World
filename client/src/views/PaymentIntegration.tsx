@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import ApiClient from '../api';
-import '../css/PaymentIntegration.css';
+import { Stars } from '../components/ui';
 
 interface Guide {
   id: number;
@@ -181,202 +181,259 @@ const PaymentIntegration: React.FC = () => {
 
   if (loadingGuide) {
     return (
-      <div className="payment-container">
-        <div className="payment-card">
-          <h2>Loading Payment Form...</h2>
-          <p className="subtitle">Fetching guide details from database.</p>
-        </div>
+      <div className="tw-container tw-status">
+        <i className="fa-solid fa-spinner fa-spin" />
+        <h2>Loading checkout…</h2>
+        <p>Fetching your guide's details.</p>
       </div>
     );
   }
 
   if (pageError || !guide) {
     return (
-      <div className="payment-container">
-        <div className="payment-card">
-          <h2>Payment Unavailable</h2>
-          <p className="subtitle">{pageError || 'Guide not found.'}</p>
-          <Link to="/tourguide" className="btn-pay back-link-btn">
-            Back to Tour Guides
-          </Link>
-        </div>
+      <div className="tw-container tw-status">
+        <i className="fa-solid fa-circle-exclamation" />
+        <h2>Booking unavailable</h2>
+        <p>{pageError || 'Guide not found.'}</p>
+        <Link to="/tourguide" className="tw-btn tw-btn-primary">
+          Back to tours
+        </Link>
       </div>
     );
   }
 
   if (paymentResult) {
     return (
-      <div className="payment-container">
-        <div className="payment-card voucher-card">
-          <div className="voucher-header">
-            <span className="voucher-badge">Payment Complete</span>
-            <h2>Your Travel Voucher</h2>
-            <p className="subtitle">
-              Booking confirmed for <strong>{user?.name || 'Traveler'}</strong>
+      <section className="tw-section soft">
+        <div className="tw-container tw-narrow">
+          <div className="tw-voucher">
+            <div className="tw-voucher-head">
+              <span className="tw-voucher-check">
+                <i className="fa-solid fa-check" />
+              </span>
+              <div>
+                <span className="tw-kicker">Payment complete</span>
+                <h1>Your Travel Voucher</h1>
+                <p>
+                  Booking confirmed for <strong>{user?.name || 'Traveler'}</strong>
+                </p>
+              </div>
+              <span className="tw-voucher-stamp">Confirmed</span>
+            </div>
+
+            <div className="tw-voucher-guide">
+              <img src={guide.photo || '/images/img.jpg'} alt={guide.name} />
+              <div>
+                <small>Tour guide</small>
+                <h3>{guide.name}</h3>
+                <p>
+                  <i className="fa-solid fa-location-dot" /> {guide.location}
+                </p>
+              </div>
+            </div>
+
+            <dl className="tw-voucher-grid">
+              <div>
+                <dt>Transaction ID</dt>
+                <dd>{paymentResult.transaction_id}</dd>
+              </div>
+              <div>
+                <dt>Paid on</dt>
+                <dd>{formatVoucherDate(paymentResult.paid_at)}</dd>
+              </div>
+              <div>
+                <dt>Duration</dt>
+                <dd>
+                  {paymentResult.days} day{paymentResult.days === 1 ? '' : 's'}
+                </dd>
+              </div>
+              <div>
+                <dt>Daily rate</dt>
+                <dd>{formatCurrency(hireCostPerDay)}</dd>
+              </div>
+              <div>
+                <dt>Payment method</dt>
+                <dd>
+                  {paymentResult.card_brand || 'Card'} ending in {paymentResult.card_last_four}
+                </dd>
+              </div>
+              <div className="total">
+                <dt>Total paid</dt>
+                <dd>
+                  {paymentResult.currency} {paymentResult.amount}
+                </dd>
+              </div>
+            </dl>
+
+            <p className="tw-voucher-note">
+              <i className="fa-solid fa-circle-info" /> Show this voucher and transaction reference when you meet your guide or contact support.
             </p>
-          </div>
 
-          <div className="voucher-hero">
-            <div>
-              <p className="voucher-label">Tour Guide</p>
-              <h3>{guide.name}</h3>
-              <p>{guide.location}</p>
+            <div className="tw-voucher-actions">
+              <button type="button" className="tw-btn tw-btn-outline" onClick={() => window.print()}>
+                <i className="fa-solid fa-print" /> Print
+              </button>
+              <Link to="/profile" className="tw-btn tw-btn-outline">
+                My Bookings
+              </Link>
+              <Link to="/tourguide" className="tw-btn tw-btn-primary">
+                Explore More Tours
+              </Link>
             </div>
-            <div className="voucher-stamp">Confirmed</div>
-          </div>
-
-          <div className="voucher-grid">
-            <div className="voucher-item">
-              <span>Transaction ID</span>
-              <strong>{paymentResult.transaction_id}</strong>
-            </div>
-            <div className="voucher-item">
-              <span>Paid On</span>
-              <strong>{formatVoucherDate(paymentResult.paid_at)}</strong>
-            </div>
-            <div className="voucher-item">
-              <span>Duration</span>
-              <strong>
-                {paymentResult.days} day{paymentResult.days === 1 ? '' : 's'}
-              </strong>
-            </div>
-            <div className="voucher-item">
-              <span>Daily Rate</span>
-              <strong>{formatCurrency(hireCostPerDay)}</strong>
-            </div>
-            <div className="voucher-item">
-              <span>Payment Method</span>
-              <strong>
-                {paymentResult.card_brand || 'Card'} ending in {paymentResult.card_last_four}
-              </strong>
-            </div>
-            <div className="voucher-item total">
-              <span>Total Paid</span>
-              <strong>
-                {paymentResult.currency} {paymentResult.amount}
-              </strong>
-            </div>
-          </div>
-
-          <div className="voucher-note">
-            <p>
-              Present this voucher and transaction reference during your guide handoff or support
-              inquiry.
-            </p>
-          </div>
-
-          <div className="voucher-actions">
-            <Link to="/profile" className="btn-pay voucher-secondary-btn">
-              View My Profile
-            </Link>
-            <Link to="/tourguide" className="btn-pay voucher-secondary-btn">
-              Back to Tour Guides
-            </Link>
           </div>
         </div>
-      </div>
+      </section>
     );
   }
 
   return (
-    <div className="payment-container">
-      <div className="payment-card">
-        <h2>
-          Complete <span>Payment</span>
-        </h2>
-
-        <p className="subtitle">
-          User: <strong>{user?.name || 'Authenticated User'}</strong>
-        </p>
-
-        <div className="payment-details">
-          <p>
-            <strong>Guide:</strong> {guide.name}
-          </p>
-          <p>
-            <strong>Location:</strong> {guide.location}
-          </p>
-          <p>
-            <strong>Rate:</strong> {formatCurrency(hireCostPerDay)} / day
-          </p>
-          <p>
-            <strong>Total:</strong> {formatCurrency(totalAmount)}
-          </p>
+    <section className="tw-section soft">
+      <div className="tw-container">
+        <div className="tw-checkout-steps">
+          <span className="done">1. Choose guide</span>
+          <i className="fa-solid fa-chevron-right" />
+          <span className="active">2. Payment</span>
+          <i className="fa-solid fa-chevron-right" />
+          <span>3. Voucher</span>
         </div>
 
-        {submitError ? <div className="alert error">{submitError}</div> : null}
+        <div className="tw-checkout">
+          <form className="tw-card" onSubmit={handlePayment}>
+            <h2 className="tw-h2">Secure Checkout</h2>
+            <p className="tw-muted">
+              Booking as <strong>{user?.name || 'Authenticated User'}</strong>
+            </p>
 
-        <form onSubmit={handlePayment}>
-          <div className="form-group">
-            <label>Number of Days</label>
-            <input
-              type="number"
-              min={1}
-              max={30}
-              value={formData.days}
-              onChange={(event) => handleDaysChange(event.target.value)}
-              required
-            />
-          </div>
+            {submitError ? <div className="tw-alert error">{submitError}</div> : null}
 
-          <div className="form-group">
-            <label>Name on Card</label>
-            <input
-              type="text"
-              value={formData.nameOnCard}
-              onChange={(event) => setFormData((prev) => ({ ...prev, nameOnCard: event.target.value }))}
-              placeholder="Card holder name"
-              required
-            />
-          </div>
+            <h3 className="tw-sub-title">Trip details</h3>
+            <div className="tw-field">
+              <label htmlFor="days">Number of days</label>
+              <div className="tw-days">
+                <button type="button" onClick={() => handleDaysChange(String(formData.days - 1))} aria-label="Fewer days">
+                  <i className="fa-solid fa-minus" />
+                </button>
+                <input
+                  id="days"
+                  type="number"
+                  min={1}
+                  max={30}
+                  value={formData.days}
+                  onChange={event => handleDaysChange(event.target.value)}
+                  required
+                />
+                <button type="button" onClick={() => handleDaysChange(String(formData.days + 1))} aria-label="More days">
+                  <i className="fa-solid fa-plus" />
+                </button>
+              </div>
+            </div>
 
-          <div className="form-group">
-            <label>Card Number</label>
-            <input
-              type="text"
-              inputMode="numeric"
-              autoComplete="cc-number"
-              value={formData.cardNumber}
-              onChange={(event) => handleCardNumberChange(event.target.value)}
-              placeholder="1234 5678 9012 3456"
-              required
-            />
-          </div>
-
-          <div className="row">
-            <div className="form-group">
-              <label>Expiry</label>
+            <h3 className="tw-sub-title">Card details</h3>
+            <div className="tw-field">
+              <label htmlFor="card-name">Name on card</label>
               <input
+                id="card-name"
                 type="text"
-                inputMode="numeric"
-                autoComplete="cc-exp"
-                placeholder="MM/YY"
-                value={formData.expiry}
-                onChange={(event) => handleExpiryChange(event.target.value)}
+                value={formData.nameOnCard}
+                onChange={event => setFormData(prev => ({ ...prev, nameOnCard: event.target.value }))}
+                placeholder="Card holder name"
+                autoComplete="cc-name"
                 required
               />
             </div>
-
-            <div className="form-group">
-              <label>CVV</label>
-              <input
-                type="password"
-                inputMode="numeric"
-                autoComplete="cc-csc"
-                value={formData.cvv}
-                onChange={(event) => handleCvvChange(event.target.value)}
-                placeholder="123"
-                required
-              />
+            <div className="tw-field">
+              <label htmlFor="card-number">Card number</label>
+              <div className="tw-input-wrap">
+                <input
+                  id="card-number"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="cc-number"
+                  value={formData.cardNumber}
+                  onChange={event => handleCardNumberChange(event.target.value)}
+                  placeholder="1234 5678 9012 3456"
+                  required
+                />
+                <span className="tw-peek">
+                  <i className="fa-regular fa-credit-card" />
+                </span>
+              </div>
             </div>
-          </div>
+            <div className="tw-row">
+              <div className="tw-field">
+                <label htmlFor="card-exp">Expiry</label>
+                <input
+                  id="card-exp"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="cc-exp"
+                  placeholder="MM/YY"
+                  value={formData.expiry}
+                  onChange={event => handleExpiryChange(event.target.value)}
+                  required
+                />
+              </div>
+              <div className="tw-field">
+                <label htmlFor="card-cvv">CVV</label>
+                <input
+                  id="card-cvv"
+                  type="password"
+                  inputMode="numeric"
+                  autoComplete="cc-csc"
+                  value={formData.cvv}
+                  onChange={event => handleCvvChange(event.target.value)}
+                  placeholder="123"
+                  required
+                />
+              </div>
+            </div>
 
-          <button type="submit" className="btn-pay" disabled={submitting}>
-            {submitting ? 'Processing...' : `Pay ${formatCurrency(totalAmount)}`}
-          </button>
-        </form>
+            <button type="submit" className="tw-btn tw-btn-primary tw-btn-block tw-btn-lg" disabled={submitting}>
+              <i className="fa-solid fa-lock" /> {submitting ? 'Processing…' : `Pay ${formatCurrency(totalAmount)}`}
+            </button>
+            <p className="tw-secure-note">
+              <i className="fa-solid fa-shield-halved" /> Payments are encrypted. Only the last four digits of your card are stored.
+            </p>
+          </form>
+
+          <aside className="tw-summary">
+            <h3>Booking summary</h3>
+            <div className="tw-summary-guide">
+              <img src={guide.photo || '/images/img.jpg'} alt={guide.name} />
+              <div>
+                <strong>{guide.name}</strong>
+                <span>
+                  <i className="fa-solid fa-location-dot" /> {guide.location}
+                </span>
+                <Stars value={5} label={false} />
+              </div>
+            </div>
+            <dl>
+              <div>
+                <dt>Daily rate</dt>
+                <dd>{formatCurrency(hireCostPerDay)}</dd>
+              </div>
+              <div>
+                <dt>Days</dt>
+                <dd>× {formData.days}</dd>
+              </div>
+              <div className="total">
+                <dt>Total</dt>
+                <dd>{formatCurrency(totalAmount)}</dd>
+              </div>
+            </dl>
+            <ul>
+              <li><i className="fa-solid fa-check" /> Private guiding</li>
+              <li><i className="fa-solid fa-check" /> Instant voucher</li>
+              <li><i className="fa-solid fa-check" /> 24/7 traveler support</li>
+            </ul>
+            <Link to={`/guide/${guide.id}`} className="tw-link">
+              <i className="fa-solid fa-arrow-left" /> Back to guide profile
+            </Link>
+          </aside>
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

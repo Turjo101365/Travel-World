@@ -2,6 +2,8 @@ import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import { BrowserRouter } from 'react-router-dom';
 import './css/globals.css';
+import './css/components.css';
+import './css/pages.css';
 
 const rootElement = document.getElementById('root');
 

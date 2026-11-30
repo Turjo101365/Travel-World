@@ -1,8 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import toast from 'react-hot-toast';
-import '../css/profile.css';
 import ApiClient from '../api';
 
 interface UserProfileData {
@@ -378,345 +376,189 @@ const Profile: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="profile-page" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '80vh' }}>
-        <div className="loading-spinner">Loading...</div>
+      <div className="tw-container tw-status">
+        <i className="fa-solid fa-spinner fa-spin" />
+        <h2>Loading your account…</h2>
       </div>
     );
   }
 
+  const initials = (userData.fullName || 'T')
+    .split(' ')
+    .map(w => w[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+  const totalSpent = hiredBookings.reduce((sum, b) => sum + (Number(b.amount) || 0), 0);
+  const fields: { name: keyof UserProfileData; label: string; type: string; placeholder: string }[] = [
+    { name: 'fullName', label: 'Full name', type: 'text', placeholder: 'Your full name' },
+    { name: 'email', label: 'Email address', type: 'email', placeholder: 'you@example.com' },
+    { name: 'phone', label: 'Phone', type: 'tel', placeholder: 'Add a phone number' },
+    { name: 'address', label: 'Address', type: 'text', placeholder: 'Add your address' },
+  ];
+
   return (
-    <div className="profile-page">
-      {/* Background */}
-      <div className="profile-bg"></div>
-      <div className="profile-overlay"></div>
-      
-      {/* Floating travel elements */}
-      <div className="travel-elements">
-        <span>✈️</span>
-        <span>🌍</span>
-        <span>🏝️</span>
-        <span>🗺️</span>
-        <span>🌄</span>
-        <span>🏔️</span>
-      </div>
+    <div className="tw-account">
+      <section className="tw-account-hero">
+        <div className="tw-container">
+          <h1>My Account</h1>
+          <p>Manage your profile and see every guide you have booked.</p>
+        </div>
+      </section>
 
-      <div className="profile-content">
-        {/* Header Card */}
-        <motion.div 
-          className="profile-header-card"
-          initial={{ opacity: 0, y: -30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="profile-header-bg"></div>
-          <div className="profile-header-content">
-            <div className="profile-avatar">
-              {userData.profilePhotoUrl ? (
-                <img
-                  src={userData.profilePhotoUrl}
-                  alt={`${userData.fullName || 'User'} profile`}
-                  onError={(event) => {
-                    (event.target as HTMLImageElement).src = '/images/img.jpg';
-                  }}
-                />
-              ) : (
-                <div className="profile-avatar-placeholder">👤</div>
-              )}
-
-              <label className={`avatar-edit ${uploadingPhoto ? 'disabled' : ''}`} title="Upload profile photo">
-                <span>{uploadingPhoto ? '⏳' : '📷'}</span>
-                <input
-                  className="avatar-input"
-                  type="file"
-                  accept="image/png,image/jpeg,image/webp"
-                  onChange={handlePhotoUpload}
-                  disabled={uploadingPhoto}
-                />
+      <section className="tw-section soft">
+        <div className="tw-container tw-account-layout">
+          <aside className="tw-card tw-account-side">
+            <div className="tw-avatar">
+              {userData.profilePhotoUrl ? <img src={userData.profilePhotoUrl} alt={userData.fullName} /> : <span>{initials}</span>}
+              <label className="tw-avatar-upload" title="Upload photo">
+                <i className={`fa-solid ${uploadingPhoto ? 'fa-spinner fa-spin' : 'fa-camera'}`} />
+                <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handlePhotoUpload} disabled={uploadingPhoto} hidden />
               </label>
             </div>
-            <p className="profile-photo-note">
-              {uploadingPhoto ? 'Uploading photo...' : 'Upload photo (JPG, PNG, WEBP, max 2MB)'}
-            </p>
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-            >
-              {userData.fullName}
-            </motion.h1>
-            <motion.div 
-              className="profile-actions"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-            >
-              <button className="btn-change-password" onClick={openPasswordModal}>
-                🔐 Change Password
-              </button>
-              <button className="btn-logout-profile" onClick={handleLogout} disabled={loggingOut}>
-                {loggingOut ? '⏳ Logging out...' : '🚪 Logout'}
-              </button>
-            </motion.div>
-          </div>
-        </motion.div>
+            <h2>{userData.fullName || 'Traveler'}</h2>
+            <p className="tw-muted">{userData.email}</p>
+            <small className="tw-muted">JPG, PNG or WEBP · max 2MB</small>
 
-        <div className="profile-grid">
-          {/* Personal Info Card */}
-          <motion.div 
-            className="profile-card personal-info-card"
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3, duration: 0.5 }}
-          >
-            <div className="card-header">
-              <h2>👤 Personal Information</h2>
-              <div className="card-header-actions">
-                {isEditing && <span className="editing-badge">Editing</span>}
-                <button
-                  type="button"
-                  className="btn-edit-inline"
-                  onClick={handleEdit}
-                  disabled={savingProfile}
-                >
-                  {isEditing ? 'Cancel' : 'Edit'}
-                </button>
+            <div className="tw-account-stats">
+              <div>
+                <strong>{hiredBookings.length}</strong>
+                <span>Bookings</span>
+              </div>
+              <div>
+                <strong>${totalSpent.toFixed(0)}</strong>
+                <span>Spent</span>
               </div>
             </div>
-            <div className="card-body">
-              <div className="info-group">
-                <label>Full Name</label>
-                {isEditing ? (
-                  <input 
-                    type="text" 
-                    name="fullName"
-                    value={userData.fullName}
-                    onChange={handleChange}
-                    className="edit-input"
-                  />
-                ) : (
-                  <p>{userData.fullName}</p>
-                )}
-              </div>
-              <div className="info-group">
-                <label>Email Address</label>
-                {isEditing ? (
-                  <input 
-                    type="email" 
-                    name="email"
-                    value={userData.email}
-                    onChange={handleChange}
-                    className="edit-input"
-                  />
-                ) : (
-                  <p>{userData.email}</p>
-                )}
-              </div>
-              <div className="info-group">
-                <label>Phone Number</label>
-                {isEditing ? (
-                  <input
-                    type="text"
-                    name="phone"
-                    value={userData.phone}
-                    onChange={handleChange}
-                    className="edit-input"
-                    placeholder="Add phone number"
-                  />
-                ) : (
-                  <p>{userData.phone || 'Not set'}</p>
-                )}
-              </div>
-              <div className="info-group">
-                <label>Address</label>
-                {isEditing ? (
-                  <input
-                    type="text"
-                    name="address"
-                    value={userData.address}
-                    onChange={handleChange}
-                    className="edit-input"
-                    placeholder="Add address"
-                  />
-                ) : (
-                  <p>{userData.address || 'Not set'}</p>
-                )}
-              </div>
-              {isEditing && (
-                <motion.button 
-                  className="btn-save"
-                  onClick={handleSave}
-                  disabled={savingProfile}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  {savingProfile ? 'Saving...' : '💾 Save Changes'}
-                </motion.button>
-              )}
-            </div>
-          </motion.div>
 
-          {/* Hired Tour Guides Card */}
-          <motion.div 
-            className="profile-card history-card"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.5 }}
-          >
-            <div className="card-header">
-              <h2>🧳 Hired Tour Guides</h2>
-              <span className="view-all">{hiredBookings.length} Booking{hiredBookings.length === 1 ? '' : 's'}</span>
-            </div>
-            <div className="card-body">
-              {loadingBookings ? (
-                <div className="bookings-empty-state">Loading hired guides...</div>
-              ) : bookingsError ? (
-                <div className="bookings-empty-state">
-                  <p>{bookingsError}</p>
-                  <button type="button" className="btn-bookings-retry" onClick={fetchHiredGuides}>
-                    Retry
+            <nav className="tw-account-actions">
+              <Link to="/tourguide">
+                <i className="fa-solid fa-compass" /> Book a new tour
+              </Link>
+              <button type="button" onClick={openPasswordModal}>
+                <i className="fa-solid fa-key" /> Change password
+              </button>
+              <button type="button" onClick={handleLogout} disabled={loggingOut}>
+                <i className="fa-solid fa-arrow-right-from-bracket" /> {loggingOut ? 'Logging out…' : 'Log out'}
+              </button>
+            </nav>
+          </aside>
+
+          <div className="tw-account-main">
+            <div className="tw-card">
+              <div className="tw-card-head">
+                <h3>Personal information</h3>
+                <div className="tw-card-head-actions">
+                  {isEditing && (
+                    <button type="button" className="tw-btn tw-btn-primary tw-btn-sm" onClick={handleSave} disabled={savingProfile}>
+                      {savingProfile ? 'Saving…' : 'Save changes'}
+                    </button>
+                  )}
+                  <button type="button" className="tw-btn tw-btn-outline tw-btn-sm" onClick={handleEdit}>
+                    {isEditing ? 'Cancel' : (
+                      <>
+                        <i className="fa-solid fa-pen" /> Edit
+                      </>
+                    )}
                   </button>
                 </div>
+              </div>
+              <div className="tw-row">
+                {fields.map(f => (
+                  <div className="tw-field" key={f.name}>
+                    <label htmlFor={`p-${f.name}`}>{f.label}</label>
+                    {isEditing ? (
+                      <input
+                        id={`p-${f.name}`}
+                        name={f.name}
+                        type={f.type}
+                        value={userData[f.name]}
+                        onChange={handleChange}
+                        placeholder={f.placeholder}
+                      />
+                    ) : (
+                      <p className="tw-readonly">{userData[f.name] || <span className="tw-muted">Not provided</span>}</p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="tw-card">
+              <div className="tw-card-head">
+                <h3>My booked guides</h3>
+                <button type="button" className="tw-btn tw-btn-outline tw-btn-sm" onClick={fetchHiredGuides} disabled={loadingBookings}>
+                  <i className="fa-solid fa-rotate" /> Refresh
+                </button>
+              </div>
+
+              {loadingBookings ? (
+                <p className="tw-muted">Loading your bookings…</p>
+              ) : bookingsError ? (
+                <div className="tw-alert error">{bookingsError}</div>
               ) : hiredBookings.length === 0 ? (
-                <div className="bookings-empty-state">
-                  <p>You haven’t hired any guide yet.</p>
-                  <Link to="/tourguide" className="btn-bookings-retry">
-                    Hire a Guide
+                <div className="tw-status small">
+                  <i className="fa-solid fa-suitcase-rolling" />
+                  <h3>No bookings yet</h3>
+                  <p>Find a destination and book your first local guide.</p>
+                  <Link to="/tourguide" className="tw-btn tw-btn-primary">
+                    Browse tours
                   </Link>
                 </div>
               ) : (
-                <div className="booking-list">
-                  {hiredBookings.map((booking, index) => (
-                    <motion.div
-                      key={booking.id}
-                      className="booking-item"
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.6 + index * 0.08 }}
-                      whileHover={{ x: 5 }}
-                    >
-                      <div className="booking-top-row">
-                        <div className="travel-icon">🛫</div>
-                        <div className="travel-details">
-                          <h4>{booking.guide?.name || 'Tour Guide'}</h4>
-                          <p>{booking.guide?.location || 'Location not available'}</p>
-                        </div>
-                        <span className="travel-status completed">{booking.status || 'completed'}</span>
+                <ul className="tw-bookings">
+                  {hiredBookings.map(b => (
+                    <li key={b.id}>
+                      <img src={b.guide?.photo || '/images/img.jpg'} alt={b.guide?.name || 'Guide'} />
+                      <div className="tw-booking-info">
+                        <strong>{b.guide?.name || 'Tour guide'}</strong>
+                        <span>
+                          <i className="fa-solid fa-location-dot" /> {b.guide?.location || 'N/A'}
+                        </span>
+                        <small>
+                          {b.days} day{b.days === 1 ? '' : 's'} · booked {formatBookedDate(b.paid_at)} · #{b.transaction_id}
+                        </small>
                       </div>
-
-                      <div className="booking-meta-grid">
-                        <div>
-                          <span className="booking-label">Booked On</span>
-                          <p>{formatBookedDate(booking.paid_at)}</p>
-                        </div>
-                        <div>
-                          <span className="booking-label">Days</span>
-                          <p>{booking.days} day{booking.days > 1 ? 's' : ''}</p>
-                        </div>
-                        <div>
-                          <span className="booking-label">Total Cost</span>
-                          <p>{formatAmount(booking.amount, booking.currency || 'USD')}</p>
-                        </div>
-                        <div>
-                          <span className="booking-label">Per Day</span>
-                          <p>{formatAmount(booking.guide?.hire_cost || 0, booking.currency || 'USD')}</p>
-                        </div>
-                        <div>
-                          <span className="booking-label">Guide Email</span>
-                          <p>{booking.guide?.email || 'Not provided'}</p>
-                        </div>
-                        <div>
-                          <span className="booking-label">Guide Phone</span>
-                          <p>{booking.guide?.phone || 'Not provided'}</p>
-                        </div>
+                      <div className="tw-booking-side">
+                        <strong>{formatAmount(b.amount, b.currency)}</strong>
+                        <span className={`tw-badge ${String(b.status).toLowerCase()}`}>{b.status}</span>
                       </div>
-                    </motion.div>
+                    </li>
                   ))}
-                </div>
+                </ul>
               )}
             </div>
-          </motion.div>
-
+          </div>
         </div>
+      </section>
 
-        {/* Back to Home */}
-        <motion.div 
-          className="back-section"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.7 }}
-        >
-          <Link to="/" className="back-home-btn">
-            ← Back to Homepage
-          </Link>
-        </motion.div>
-      </div>
-
-      {/* Change Password Modal */}
       {showPasswordModal && (
-        <motion.div 
-          className="modal-overlay"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          onClick={() => closePasswordModal()}
-        >
-          <motion.div 
-            className="password-modal"
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            onClick={e => e.stopPropagation()}
-          >
-            <h3>🔐 Change Password</h3>
-            <form className="modal-body" onSubmit={handleChangePassword}>
-              <div className="form-group">
-                <label>Current Password</label>
-                <input
-                  type="password"
-                  name="currentPassword"
-                  value={passwordData.currentPassword}
-                  onChange={handlePasswordInputChange}
-                  placeholder="Enter current password"
-                  autoComplete="current-password"
-                  required
-                />
-              </div>
-              <div className="form-group">
-                <label>New Password</label>
-                <input
-                  type="password"
-                  name="newPassword"
-                  value={passwordData.newPassword}
-                  onChange={handlePasswordInputChange}
-                  placeholder="Enter new password"
-                  autoComplete="new-password"
-                  minLength={6}
-                  required
-                />
-              </div>
-              <div className="form-group">
-                <label>Confirm New Password</label>
-                <input
-                  type="password"
-                  name="confirmPassword"
-                  value={passwordData.confirmPassword}
-                  onChange={handlePasswordInputChange}
-                  placeholder="Confirm new password"
-                  autoComplete="new-password"
-                  minLength={6}
-                  required
-                />
-              </div>
-              {passwordError ? <p className="password-error-text">{passwordError}</p> : null}
-              <div className="modal-actions">
-                <button type="button" className="btn-cancel" onClick={() => closePasswordModal()} disabled={updatingPassword}>
-                  Cancel
-                </button>
-                <button type="submit" className="btn-confirm" disabled={updatingPassword}>
-                  {updatingPassword ? 'Updating...' : 'Update Password'}
-                </button>
-              </div>
-            </form>
-          </motion.div>
-        </motion.div>
+        <div className="tw-modal-backdrop" onClick={() => closePasswordModal()}>
+          <form className="tw-modal" onClick={e => e.stopPropagation()} onSubmit={handleChangePassword}>
+            <div className="tw-card-head">
+              <h3>Change password</h3>
+              <button type="button" onClick={() => closePasswordModal()} aria-label="Close">
+                <i className="fa-solid fa-xmark" />
+              </button>
+            </div>
+            {passwordError && <div className="tw-alert error">{passwordError}</div>}
+            <div className="tw-field">
+              <label htmlFor="currentPassword">Current password</label>
+              <input id="currentPassword" name="currentPassword" type="password" value={passwordData.currentPassword} onChange={handlePasswordInputChange} autoComplete="current-password" />
+            </div>
+            <div className="tw-field">
+              <label htmlFor="newPassword">New password</label>
+              <input id="newPassword" name="newPassword" type="password" value={passwordData.newPassword} onChange={handlePasswordInputChange} autoComplete="new-password" />
+            </div>
+            <div className="tw-field">
+              <label htmlFor="confirmPassword">Confirm new password</label>
+              <input id="confirmPassword" name="confirmPassword" type="password" value={passwordData.confirmPassword} onChange={handlePasswordInputChange} autoComplete="new-password" />
+            </div>
+            <button type="submit" className="tw-btn tw-btn-primary tw-btn-block" disabled={updatingPassword}>
+              {updatingPassword ? 'Updating…' : 'Update password'}
+            </button>
+          </form>
+        </div>
       )}
     </div>
   );
