@@ -17,7 +17,7 @@
   <img src="docs/screens/overview.webp" width="1200" alt="TravelWorld home page: &quot;Traveling opens the door to creating memories&quot;">
 </p>
 
-**Contents:** [In 30 seconds](#in-30-seconds) · [How it works](#how-it-works) · [What's inside](#whats-inside) · [Tech stack](#tech-stack) · [Quick start](#quick-start) · [Limitations](#limitations) · [Team](#team)
+**Contents:** [In 30 seconds](#in-30-seconds) · [How it works](#how-it-works) · [What's inside](#whats-inside) · [Screenshots](#screenshots) · [Tech stack](#tech-stack) · [Quick start](#quick-start) · [Limitations](#limitations) · [Team](#team)
 
 ## In 30 seconds
 
@@ -43,6 +43,16 @@ flowchart LR
 | Travellers | Tour package listings with search and filters, booking, registration and login, reviews and ratings, wishlist, booking history |
 | Operators | Tour package CRUD, customer and booking management, booking approval, payment tracking and reports |
 | Everyone | Responsive design, tour-guide pages, about and contact pages |
+
+## Screenshots
+
+Every page, one picture each. Captured from the live site; its destination table was empty at capture time.
+
+<table>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/home.webp" alt="Home"><br><sub><b>Home</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/tour-guides.webp" alt="Destinations &amp; tour guides"><br><sub><b>Destinations &amp; tour guides</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/about.webp" alt="About"><br><sub><b>About</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/contact.webp" alt="Contact"><br><sub><b>Contact</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/login.webp" alt="Login"><br><sub><b>Login</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/signup.webp" alt="Sign up"><br><sub><b>Sign up</b></sub></td></tr>
+</table>
 
 ## Tech stack
 
