@@ -28,7 +28,7 @@
 | **Repository** | <https://github.com/Turjo101365/Travel-World> |
 
 <p align="center">
-  <img src="docs/screens/overview.webp" width="1200" alt="TravelWorld home page: &quot;Traveling opens the door to creating memories&quot;">
+  <img src="docs/screens/overview.webp" width="1200" alt="TravelWorld home page: &quot;Explore the world at the perfect pace&quot;">
 </p>
 
 ## Contents
@@ -78,12 +78,16 @@ All routes are under `/api`.
 
 ## Screenshots
 
-Every page, one picture each. Captured from the live site; its destination table was empty at capture time.
+Every page, one picture each, captured on 13 December 2026 from a local run of the current code with its seed data (5 destinations, 15 tour guides). The signed-in pages use a local demo account and a test-card payment; no real person or payment is shown.
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/screens/pages/home.webp" alt="Home"><br><sub><b>Home</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/tour-guides.webp" alt="Destinations &amp; tour guides"><br><sub><b>Destinations &amp; tour guides</b></sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/screens/pages/about.webp" alt="About"><br><sub><b>About</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/contact.webp" alt="Contact"><br><sub><b>Contact</b></sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/screens/pages/login.webp" alt="Login"><br><sub><b>Login</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/signup.webp" alt="Sign up"><br><sub><b>Sign up</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/home.webp" alt="Home"><br><sub><b>Home</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/tour-guides.webp" alt="Browse tours"><br><sub><b>Browse tours</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/tour-guides-list.webp" alt="Tours and tour guides"><br><sub><b>Tours and tour guides</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/destination.webp" alt="Destination page"><br><sub><b>Destination page</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/guide.webp" alt="Tour guide profile"><br><sub><b>Tour guide profile</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/about.webp" alt="Our story"><br><sub><b>Our story</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/contact.webp" alt="Contact"><br><sub><b>Contact</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/login.webp" alt="Log in"><br><sub><b>Log in</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/signup.webp" alt="Create account"><br><sub><b>Create account</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/forgot-password.webp" alt="Forgot password"><br><sub><b>Forgot password</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/profile.webp" alt="My account"><br><sub><b>My account</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/payment.webp" alt="Secure checkout"><br><sub><b>Secure checkout</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/admin.webp" alt="Super-admin dashboard"><br><sub><b>Super-admin dashboard</b></sub></td><td></td></tr>
 </table>
 
 ## Architecture
@@ -175,7 +179,7 @@ Settings come from `server/.env` and `client/.env`; see the `.env.example` files
 ## Limitations
 
 - Payments are recorded through the API; no real payment gateway is connected.
-- The destination table was empty when the screenshots were taken.
+- The live Render service did not respond when the screenshots were retaken (13 December 2026), so they come from a local run.
 - The test suite only has Laravel's example tests.
 
 ## Security and privacy
