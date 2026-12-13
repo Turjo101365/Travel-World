@@ -23,12 +23,12 @@
 
 | | |
 |---|---|
-| **Live app** | <https://travel-world-6tqm.onrender.com> (free hosting: the first visit can take a minute) |
+| **Live app** | <https://travelworld-t1e2.onrender.com> (free hosting: the first visit can take a minute) |
 | **Design** | [Figma mock-up](https://www.figma.com/design/xkR6GmohzjaGd7t03VspWV/TravelWorld---Travel-Planning---Booking-Website--Community-?node-id=0-1&p=f&t=pFyUrGXS6u0PdFlR-0) |
 | **Repository** | <https://github.com/Turjo101365/Travel-World> |
 
 <p align="center">
-  <img src="docs/screens/overview.webp" width="1200" alt="TravelWorld home page: &quot;Explore the world at the perfect pace&quot;">
+  <img src="docs/screens/overview.webp" width="1200" alt="TravelWorld home page: &quot;Travel deeper with people who call it home&quot;">
 </p>
 
 ## Contents
@@ -78,11 +78,11 @@ All routes are under `/api`.
 
 ## Screenshots
 
-Every page, one picture each, captured on 13 December 2026 from a local run of the current code with its seed data (5 destinations, 15 tour guides). The signed-in pages use a local demo account and a test-card payment; no real person or payment is shown.
+Every page, one picture each, captured on 13 December 2026. Public pages come from the live site; the signed-in pages (account, checkout, admin) come from a local run of the same deployed code with a demo account and a test-card payment, so no real person or payment is shown.
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/screens/pages/home.webp" alt="Home"><br><sub><b>Home</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/tour-guides.webp" alt="Browse tours"><br><sub><b>Browse tours</b></sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/screens/pages/tour-guides-list.webp" alt="Tours and tour guides"><br><sub><b>Tours and tour guides</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/destination.webp" alt="Destination page"><br><sub><b>Destination page</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/home.webp" alt="Home"><br><sub><b>Home</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/tour-guides.webp" alt="Destinations"><br><sub><b>Destinations</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/tour-guides-list.webp" alt="Tours and tour guides"><br><sub><b>Tour places and guides</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/destination.webp" alt="Destination page"><br><sub><b>Destination page</b></sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/screens/pages/guide.webp" alt="Tour guide profile"><br><sub><b>Tour guide profile</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/about.webp" alt="Our story"><br><sub><b>Our story</b></sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/screens/pages/contact.webp" alt="Contact"><br><sub><b>Contact</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/login.webp" alt="Log in"><br><sub><b>Log in</b></sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/screens/pages/signup.webp" alt="Create account"><br><sub><b>Create account</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/forgot-password.webp" alt="Forgot password"><br><sub><b>Forgot password</b></sub></td></tr>
@@ -179,7 +179,7 @@ Settings come from `server/.env` and `client/.env`; see the `.env.example` files
 ## Limitations
 
 - Payments are recorded through the API; no real payment gateway is connected.
-- The live Render service did not respond when the screenshots were retaken (13 December 2026), so they come from a local run.
+- The live site is deployed from the `claude/tripsite-redesign` branch, which has a newer design that is not merged into `main` yet.
 - The test suite only has Laravel's example tests.
 
 ## Security and privacy
