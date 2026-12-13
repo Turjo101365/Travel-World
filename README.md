@@ -179,7 +179,6 @@ Settings come from `server/.env` and `client/.env`; see the `.env.example` files
 ## Limitations
 
 - Payments are recorded through the API; no real payment gateway is connected.
-- The live site is deployed from the `claude/tripsite-redesign` branch, which has a newer design that is not merged into `main` yet.
 - The test suite only has Laravel's example tests.
 
 ## Security and privacy
