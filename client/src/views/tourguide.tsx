@@ -70,8 +70,9 @@ const TourGuide: React.FC = () => {
   return (
     <div className="tw-tours-page">
       <PageBanner
-        title="Browse Tours"
-        subtitle="Pick a destination, meet the local guides and book the days you need."
+        title="Destinations"
+        eyebrow="Local guides, five cities"
+        subtitle="Choose a city, meet the people who know it best, and book only the days you need."
         image="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1920&q=80"
       />
 

@@ -17,7 +17,7 @@
   position: sticky;
   top: 120px;
   background: var(--footer);
-  color: #cfcfcf;
+  color: #c9d3ea;
   border-radius: 6px;
   padding: 22px;
   display: flex;
@@ -47,7 +47,7 @@
 }
 .admin-brand p {
   font-size: 0.8rem;
-  color: #a0a0a0;
+  color: #9fb0d6;
 }
 .admin-user-chip {
   display: flex;
@@ -74,7 +74,7 @@
   text-align: left;
   padding: 10px 14px;
   border-radius: 4px;
-  color: #cfcfcf;
+  color: #c9d3ea;
   font-family: var(--font-head);
   font-weight: 600;
   font-size: 0.85rem;
@@ -129,7 +129,7 @@
   font-size: 0.72rem;
   text-transform: uppercase;
   font-weight: 700;
-  color: #2f6656;
+  color: #1f4bb0;
 }
 .admin-owner-card strong {
   display: block;
@@ -226,8 +226,8 @@
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: capitalize;
-  background: #edf7e8;
-  color: #2f5a1c;
+  background: #e3eafa;
+  color: #183a8a;
 }
 .admin-pill {
   background: var(--coral-soft);
