@@ -20,7 +20,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
       <div className="tw-auth-side" style={{ backgroundImage: `url(${image})` }}>
         <div className="tw-auth-side-inner">
           <Logo light />
-          <h2>Explore the world at the perfect pace</h2>
+          <h2>Travel deeper with people who call it home.</h2>
           <ul>
             <li><i className="fa-solid fa-check" /> Book trusted local guides</li>
             <li><i className="fa-solid fa-check" /> Instant booking vouchers</li>

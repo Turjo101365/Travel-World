@@ -98,7 +98,7 @@ const About: React.FC = () => {
 
       <section className="tw-section soft">
         <div className="tw-container">
-          <h2 className="tw-section-title">What Makes Us Different</h2>
+          <h2 className="tw-section-title">What we believe in</h2>
           <p className="tw-section-sub">The principles that guide every trip we help create.</p>
           <div className="tw-why-grid">
             {values.map(([icon, title, text]) => (
@@ -154,7 +154,7 @@ const About: React.FC = () => {
           </div>
           <div className="tw-cta-actions">
             <Link to="/tourguide" className="tw-btn tw-btn-primary tw-btn-lg">
-              Browse Tours
+              Explore destinations
             </Link>
             <Link to="/contact" className="tw-btn tw-btn-light tw-btn-lg">
               Contact Us
