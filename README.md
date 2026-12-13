@@ -28,7 +28,7 @@
 | **Repository** | <https://github.com/Turjo101365/Travel-World> |
 
 <p align="center">
-  <img src="docs/screens/overview.webp" width="1200" alt="TravelWorld home page: &quot;Travel deeper with people who call it home&quot;">
+  <img src="docs/screens/overview.webp?v=2" width="1200" alt="TravelWorld home page: &quot;Travel deeper with people who call it home&quot;">
 </p>
 
 ## Contents
@@ -81,13 +81,13 @@ All routes are under `/api`.
 Every page, one picture each, captured on 13 December 2026. Public pages come from the live site; the signed-in pages (account, checkout, admin) come from a local run of the same deployed code with a demo account and a test-card payment, so no real person or payment is shown.
 
 <table>
-<tr><td width="50%" valign="top"><img src="docs/screens/pages/home.webp" alt="Home"><br><sub><b>Home</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/tour-guides.webp" alt="Destinations"><br><sub><b>Destinations</b></sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/screens/pages/tour-guides-list.webp" alt="Tours and tour guides"><br><sub><b>Tour places and guides</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/destination.webp" alt="Destination page"><br><sub><b>Destination page</b></sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/screens/pages/guide.webp" alt="Tour guide profile"><br><sub><b>Tour guide profile</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/about.webp" alt="Our story"><br><sub><b>Our story</b></sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/screens/pages/contact.webp" alt="Contact"><br><sub><b>Contact</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/login.webp" alt="Log in"><br><sub><b>Log in</b></sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/screens/pages/signup.webp" alt="Create account"><br><sub><b>Create account</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/forgot-password.webp" alt="Forgot password"><br><sub><b>Forgot password</b></sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/screens/pages/profile.webp" alt="My account"><br><sub><b>My account</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/payment.webp" alt="Secure checkout"><br><sub><b>Secure checkout</b></sub></td></tr>
-<tr><td width="50%" valign="top"><img src="docs/screens/pages/admin.webp" alt="Super-admin dashboard"><br><sub><b>Super-admin dashboard</b></sub></td><td></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/home.webp?v=2" alt="Home"><br><sub><b>Home</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/tour-guides.webp?v=2" alt="Destinations"><br><sub><b>Destinations</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/tour-guides-list.webp?v=2" alt="Tours and tour guides"><br><sub><b>Tour places and guides</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/destination.webp?v=2" alt="Destination page"><br><sub><b>Destination page</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/guide.webp?v=2" alt="Tour guide profile"><br><sub><b>Tour guide profile</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/about.webp?v=2" alt="Our story"><br><sub><b>Our story</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/contact.webp?v=2" alt="Contact"><br><sub><b>Contact</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/login.webp?v=2" alt="Log in"><br><sub><b>Log in</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/signup.webp?v=2" alt="Create account"><br><sub><b>Create account</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/forgot-password.webp?v=2" alt="Forgot password"><br><sub><b>Forgot password</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/profile.webp?v=2" alt="My account"><br><sub><b>My account</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/payment.webp?v=2" alt="Secure checkout"><br><sub><b>Secure checkout</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/admin.webp?v=2" alt="Super-admin dashboard"><br><sub><b>Super-admin dashboard</b></sub></td><td></td></tr>
 </table>
 
 ## Architecture
