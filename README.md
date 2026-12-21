@@ -163,6 +163,16 @@ cd client && npm install && npm run dev       # http://localhost:5173, API at VI
 
 Render generates `JWT_SECRET` and the super-admin password; set `APP_KEY` and `DATABASE_URL` in the dashboard.
 
+## Docker Hub
+
+GitHub Actions (`.github/workflows/docker-publish.yml`) builds the same `Dockerfile` that Render uses on every push and pushes `<dockerhub-user>/travel-world` to Docker Hub from `main` and from `v*` tags.
+
+```bash
+docker run -p 10000:10000 -e APP_KEY=base64:... -e JWT_SECRET=... -e DB_CONNECTION=pgsql -e DATABASE_URL=postgres://... <dockerhub-user>/travel-world
+```
+
+Settings are passed at run time; `.env` files are kept out of the image.
+
 ## Configuration
 
 Settings come from `server/.env` and `client/.env`; see the `.env.example` files.
