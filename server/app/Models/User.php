@@ -84,12 +84,20 @@ class User extends Authenticatable implements JWTSubject
      */
     public function isSuperAdmin(): bool
     {
-        $superAdminEmail = (string) env('SUPER_ADMIN_EMAIL', 'admin@travelworld.com');
-        if ($superAdminEmail === '') {
-            return false;
-        }
+        return self::isSuperAdminEmail((string) $this->email);
+    }
 
-        return strcasecmp((string) $this->email, $superAdminEmail) === 0;
+    /**
+     * Determine whether an email address belongs to the fixed super admin account.
+     *
+     * @param string $email
+     * @return bool
+     */
+    public static function isSuperAdminEmail(string $email): bool
+    {
+        $superAdminEmail = trim((string) config('admin.email'));
+
+        return $superAdminEmail !== '' && strcasecmp(trim($email), $superAdminEmail) === 0;
     }
 
     /**

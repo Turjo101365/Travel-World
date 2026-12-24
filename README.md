@@ -182,7 +182,7 @@ Settings come from `server/.env` and `client/.env`; see the `.env.example` files
 | `APP_URL`, `FRONTEND_URL` | `http://127.0.0.1:8080`, `http://localhost:5173` | API and site URLs |
 | `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | MySQL on 3307, `TravelDb` | Database (PostgreSQL on Render) |
 | `JWT_SECRET` | — | Signs tokens (`tymon/jwt-auth`) |
-| `SUPER_ADMIN_EMAIL`, `SUPER_ADMIN_PASSWORD`, `SUPER_ADMIN_NAME` | — | Seeded super admin |
+| `SUPER_ADMIN_EMAIL`, `SUPER_ADMIN_PASSWORD`, `SUPER_ADMIN_NAME` | `admin@travelworld.com`, no password | Super admin account; nobody can sign in to it until a password is set |
 | `MAIL_*` | Gmail SMTP | Password-reset codes |
 | `VITE_BACKEND_ENDPOINT` (client) | `http://127.0.0.1:8080` | API URL; empty in the Docker image (same domain) |
 

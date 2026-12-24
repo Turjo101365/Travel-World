@@ -14,13 +14,8 @@ class Authenticate extends Middleware
      */
     protected function redirectTo($request)
     {
-        // For API requests, return null to trigger the unauthenticated method
-        // which will return a JSON response
-        if ($request->expectsJson()) {
-            return null;
-        }
-        
-        return route('login');
+        // The login page belongs to the React app; the API always answers with JSON.
+        return null;
     }
     
     /**
