@@ -7,7 +7,6 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PasswordResetCodeController;
-use App\Http\Controllers\SessionController;
 use App\Http\Controllers\TourDestinationController;
 use App\Http\Controllers\TourGuideController;
 
@@ -49,19 +48,6 @@ Route::middleware(['auth:api'])->group(function () {
     // Payment routes
     Route::get('/payments', [PaymentController::class, 'index']);
     Route::post('/payments', [PaymentController::class, 'store']);
-});
-
-// Session routes (require authentication)
-Route::middleware(['auth:api'])->group(function () {
-    Route::get('/session', [SessionController::class, 'getSession']);
-    Route::post('/attendance', [SessionController::class, 'submitAttendance']);
-});
-
-// Admin-only routes
-Route::middleware(['auth:api', 'check.admin'])->group(function () {
-    Route::post('/session', [SessionController::class, 'createSession']);
-    Route::put('/session', [SessionController::class, 'updateSession']);
-    Route::post('/sessions', [SessionController::class, 'viewSessions']);
 });
 
 // Super Admin dashboard routes
