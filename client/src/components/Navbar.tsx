@@ -83,10 +83,10 @@ const Navbar: React.FC<NavbarProps> = () => {
         <div className="tw-header-actions">
           {isSuperAdmin ? (
             <>
-              <span className="tw-header-user">
+              <span className="tw-header-user hide-sm">
                 <i className="fa-solid fa-user-shield" /> {user?.name || 'Super Admin'}
               </span>
-              <button type="button" className="tw-btn tw-btn-outline tw-btn-sm" onClick={handleLogout}>
+              <button type="button" className="tw-btn tw-btn-outline tw-btn-sm hide-sm" onClick={handleLogout}>
                 Logout
               </button>
             </>

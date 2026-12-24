@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import ApiClient from '../api';
 import '../css/admin-dashboard.css';
 
-type AdminTab = 'users' | 'requests' | 'payments';
+type AdminTab = 'users' | 'requests' | 'payments' | 'messages';
 
 interface AdminUserRecord {
   id: number;
@@ -59,6 +59,14 @@ interface AdminPaymentRecord {
   };
 }
 
+interface AdminMessageRecord {
+  id: number;
+  name: string;
+  email: string;
+  message: string;
+  created_at: string;
+}
+
 const AdminDashboard: React.FC = () => {
   const user = ApiClient.getUser();
   const [activeTab, setActiveTab] = useState<AdminTab>('users');
@@ -67,6 +75,7 @@ const AdminDashboard: React.FC = () => {
   const [users, setUsers] = useState<AdminUserRecord[]>([]);
   const [bookings, setBookings] = useState<AdminBookingRecord[]>([]);
   const [payments, setPayments] = useState<AdminPaymentRecord[]>([]);
+  const [messages, setMessages] = useState<AdminMessageRecord[]>([]);
 
   useEffect(() => {
     const fetchDashboardData = async () => {
@@ -75,16 +84,18 @@ const AdminDashboard: React.FC = () => {
 
       try {
         const api = new ApiClient();
-        const [usersResponse, bookingsResponse, paymentsResponse] = await Promise.all([
+        const [usersResponse, bookingsResponse, paymentsResponse, messagesResponse] = await Promise.all([
           api.getAdminUsers(),
           api.getAdminBookings(),
           api.getAdminPayments(),
+          api.getAdminMessages(),
         ]);
 
         if (
           usersResponse?.status !== 'success' ||
           bookingsResponse?.status !== 'success' ||
-          paymentsResponse?.status !== 'success'
+          paymentsResponse?.status !== 'success' ||
+          messagesResponse?.status !== 'success'
         ) {
           setError('Failed to load the super admin dashboard.');
           return;
@@ -93,6 +104,7 @@ const AdminDashboard: React.FC = () => {
         setUsers((usersResponse.data || []).filter((record: AdminUserRecord) => !record.is_super_admin));
         setBookings(bookingsResponse.data || []);
         setPayments(paymentsResponse.data || []);
+        setMessages(messagesResponse.data || []);
       } catch (fetchError) {
         console.error('Failed to load admin dashboard:', fetchError);
         setError('Failed to load the super admin dashboard.');
@@ -179,6 +191,13 @@ const AdminDashboard: React.FC = () => {
             >
               Payments
             </button>
+            <button
+              type="button"
+              className={activeTab === 'messages' ? 'active' : ''}
+              onClick={() => setActiveTab('messages')}
+            >
+              Messages
+            </button>
           </nav>
         </aside>
 
@@ -188,8 +207,8 @@ const AdminDashboard: React.FC = () => {
               <p className="admin-eyebrow">Secure Dashboard</p>
               <h2>System overview for Travel World</h2>
               <p>
-                Review registered users, confirmed guide hire requests, and payment activity from a
-                single protected admin panel.
+                Review registered users, confirmed guide hire requests, payment activity and contact
+                messages from a single protected admin panel.
               </p>
               <div className="admin-owner-card">
                 <span>Admin Profile</span>
@@ -210,6 +229,10 @@ const AdminDashboard: React.FC = () => {
               <div className="admin-stat-card">
                 <span>Payments</span>
                 <strong>{payments.length}</strong>
+              </div>
+              <div className="admin-stat-card">
+                <span>Messages</span>
+                <strong>{messages.length}</strong>
               </div>
             </div>
           </div>
@@ -355,6 +378,45 @@ const AdminDashboard: React.FC = () => {
                   </tbody>
                 </table>
               </div>
+            </section>
+          ) : null}
+
+          {!loading && !error && activeTab === 'messages' ? (
+            <section className="admin-panel">
+              <div className="admin-panel-header">
+                <h3>Contact Messages</h3>
+                <p>Everything sent through the contact form, newest first.</p>
+              </div>
+
+              {messages.length === 0 ? (
+                <div className="admin-state-card">No messages yet.</div>
+              ) : (
+                <div className="admin-table-wrap">
+                  <table className="admin-table">
+                    <thead>
+                      <tr>
+                        <th>From</th>
+                        <th>Message</th>
+                        <th>Received</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {messages.map((record) => (
+                        <tr key={record.id}>
+                          <td>
+                            <strong>{record.name}</strong>
+                            <span>
+                              <a href={`mailto:${record.email}`}>{record.email}</a>
+                            </span>
+                          </td>
+                          <td className="admin-message">{record.message}</td>
+                          <td>{formatDate(record.created_at)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </section>
           ) : null}
         </main>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ContactMessage;
 use App\Models\Payment;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
@@ -92,6 +93,23 @@ class AdminDashboardController extends Controller
         return response()->json([
             'status' => 'success',
             'data' => $payments,
+        ]);
+    }
+
+    /**
+     * Messages from the contact form, newest first.
+     *
+     * @return JsonResponse
+     */
+    public function messages(): JsonResponse
+    {
+        $messages = ContactMessage::query()
+            ->latest('id')
+            ->get(['id', 'name', 'email', 'message', 'created_at']);
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $messages,
         ]);
     }
 }
