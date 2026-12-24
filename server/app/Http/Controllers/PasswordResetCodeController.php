@@ -23,7 +23,7 @@ class PasswordResetCodeController extends Controller
             'email' => ['required', 'email'],
         ]);
 
-        $user = User::where('email', $request->email)->first();
+        $user = User::where('email', User::normaliseEmail($request->email))->first();
 
         $response = [
             'status' => 'success',
@@ -79,7 +79,7 @@ class PasswordResetCodeController extends Controller
 
         $status = Password::broker()->reset(
             [
-                'email' => $request->input('email'),
+                'email' => User::normaliseEmail($request->input('email')),
                 'token' => $normalizedCode,
                 'password' => $request->input('password'),
                 'password_confirmation' => $request->input('password_confirmation'),

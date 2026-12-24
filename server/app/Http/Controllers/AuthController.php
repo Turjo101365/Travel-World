@@ -21,6 +21,7 @@ class AuthController extends Controller
      */
     public function register(Request $request): JsonResponse
     {
+        $this->normaliseEmail($request);
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users', new NotSuperAdminEmail()],
@@ -72,7 +73,11 @@ class AuthController extends Controller
             'password' => $password,
         ];
 
-        if (!$token = Auth::attempt($credentials)) {
+        // The address as typed first: two old accounts can differ only in capitals.
+        $token = Auth::attempt($credentials)
+            ?: Auth::attempt(['email' => User::normaliseEmail($email)] + $credentials);
+
+        if (!$token) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Invalid credentials',
@@ -109,7 +114,7 @@ class AuthController extends Controller
         }
 
         $superAdmin = User::firstOrCreate(
-            ['email' => $email],
+            ['email' => User::normaliseEmail($email)],
             [
                 'name' => (string) config('admin.name'),
                 'password' => $password,
@@ -209,6 +214,7 @@ class AuthController extends Controller
             ], 401);
         }
 
+        $this->normaliseEmail($request);
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => [
@@ -301,5 +307,13 @@ class AuthController extends Controller
             'status' => 'success',
             'user' => Auth::user(),
         ]);
+    }
+
+    /** Bring the address to its stored spelling, so the checks compare like with like. */
+    private function normaliseEmail(Request $request): void
+    {
+        if (is_string($request->input('email'))) {
+            $request->merge(['email' => User::normaliseEmail($request->input('email'))]);
+        }
     }
 }
