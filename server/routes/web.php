@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Route;
 //     return ['Laravel' => app()->version()];
 // });
 
+// Every page of the React app; unknown /api addresses fall through to a JSON 404.
 Route::get('{any}', function () {
     return file_get_contents(public_path('index.html'));
-})->where('any', '.*');
+})->where('any', '(?!api(/|$)).*');

@@ -2,7 +2,11 @@
 
 namespace App\Exceptions;
 
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
 
 class Handler extends ExceptionHandler
@@ -40,7 +44,7 @@ class Handler extends ExceptionHandler
     }
 
     /**
-     * Render an exception into an HTTP response.
+     * Render every exception as JSON with the matching HTTP status.
      *
      * @param \Illuminate\Http\Request $request
      * @param \Throwable $exception
@@ -48,33 +52,60 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Throwable $exception)
     {
-        $message = $this->getMessage($exception);
-
-        return response()->json([
-            'success' => false,
-            'message' => $message,
-        ], 200);
-    }
-
-
-
-    /**
-     * Get the error message from the exception.
-     *
-     * @param \Throwable $exception
-     * @return string
-     */
-    protected function getMessage(Throwable $exception): string
-    {
-        if ($exception instanceof ValidationException) {
-            return 'Validation failed.';
+        // Thrown by abort(response()): the response is already complete.
+        if ($exception instanceof HttpResponseException) {
+            return $exception->getResponse();
         }
 
-        if ($exception instanceof ModelNotFoundException) {
+        $exception = $this->prepareException($exception);
+        $status = $this->getStatus($exception);
+
+        $body = [
+            'success' => false,
+            'status' => 'error',
+            'message' => $this->getMessage($exception, $status),
+        ];
+
+        if ($exception instanceof ValidationException) {
+            $body['errors'] = $exception->errors();
+        }
+
+        $headers = $exception instanceof HttpExceptionInterface ? $exception->getHeaders() : [];
+
+        return response()->json($body, $status, $headers);
+    }
+
+    /**
+     * Get the HTTP status that describes the exception.
+     */
+    protected function getStatus(Throwable $exception): int
+    {
+        return match (true) {
+            $exception instanceof ValidationException => $exception->status,
+            $exception instanceof AuthenticationException => 401,
+            $exception instanceof HttpExceptionInterface => $exception->getStatusCode(),
+            default => 500,
+        };
+    }
+
+    /**
+     * Get the error message for the client. Details of server errors (SQL, file paths) stay in the
+     * log unless debugging is on.
+     */
+    protected function getMessage(Throwable $exception, int $status): string
+    {
+        if ($exception instanceof ValidationException) {
+            return collect($exception->errors())->flatten()->first() ?? 'Validation failed.';
+        }
+
+        if ($status === 404) {
             return 'Resource not found.';
+        }
+
+        if ($status >= 500 && !config('app.debug')) {
+            return 'Something went wrong on the server. Please try again later.';
         }
 
         return $exception->getMessage() ?: 'An unexpected error occurred.';
     }
-
 }
