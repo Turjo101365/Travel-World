@@ -116,6 +116,22 @@ class User extends Authenticatable implements JWTSubject
      * @param string $value
      * @return void
      */
+    /**
+     * One spelling for an email address.
+     *
+     * Phones capitalise the first letter of a form field, and PostgreSQL sees
+     * "Rahim@example.com" and "rahim@example.com" as two different people.
+     */
+    public static function normaliseEmail(?string $email): string
+    {
+        return mb_strtolower(trim((string) $email));
+    }
+
+    public function setEmailAttribute($value)
+    {
+        $this->attributes['email'] = self::normaliseEmail($value);
+    }
+
     public function setPasswordAttribute($value)
     {
         $this->attributes['password'] = bcrypt($value);
