@@ -439,6 +439,16 @@ class ApiClient {
     }
   }
 
+  async getAdminMessages() {
+    try {
+      const response = await this.client.get('/api/admin/messages');
+      return response.data;
+    } catch (error) {
+      this.handleError(error);
+      return { status: 'error', data: [] };
+    }
+  }
+
   async getAdminPayments() {
     try {
       const response = await this.client.get('/api/admin/payments');

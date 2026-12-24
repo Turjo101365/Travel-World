@@ -137,7 +137,7 @@
 }
 .admin-stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
   align-content: center;
 }
@@ -218,6 +218,11 @@
 .admin-table tbody tr:nth-child(even) {
   background: var(--bg-soft);
 }
+.admin-message {
+  min-width: 260px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
 .admin-status,
 .admin-pill {
   display: inline-block;
@@ -234,26 +239,32 @@
   color: var(--coral-dark);
 }
 
+.admin-table td strong + span {
+  display: block;
+}
+
 @media (max-width: 960px) {
   .admin-dashboard-shell {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .admin-sidebar {
     position: static;
   }
   .admin-nav {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, auto);
   }
   .admin-hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 520px) {
   .admin-dashboard-shell {
     padding: 0 12px;
   }
+  .admin-nav {
+    grid-template-columns: 1fr 1fr;
+  }
   .admin-stats {
-    grid-template-columns: 1fr 1fr 1fr;
     gap: 6px;
   }
   .admin-stat-card strong {

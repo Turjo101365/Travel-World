@@ -36,7 +36,7 @@ Route::get('/tour-guides', [TourGuideController::class, 'index']);
 Route::get('/tour-guides/{id}', [TourGuideController::class, 'show']);
 
 // Contact Us route (public)
-Route::post('/contact-messages', [ContactMessageController::class, 'store']);
+Route::post('/contact-messages', [ContactMessageController::class, 'store'])->middleware('throttle:10,1');
 
 // Protected routes (JWT authentication)
 Route::middleware(['auth:api'])->group(function () {
@@ -57,4 +57,5 @@ Route::middleware(['auth:api', 'super.admin'])->prefix('admin')->group(function 
     Route::get('/users', [AdminDashboardController::class, 'users']);
     Route::get('/bookings', [AdminDashboardController::class, 'bookings']);
     Route::get('/payments', [AdminDashboardController::class, 'payments']);
+    Route::get('/messages', [AdminDashboardController::class, 'messages']);
 });
