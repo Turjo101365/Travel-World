@@ -22,10 +22,12 @@ use App\Http\Controllers\TourGuideController;
 */
 
 // Public routes
-Route::post('/register', [AuthController::class, 'register']);
-Route::post('/login', [AuthController::class, 'login']);
-Route::post('/forgot-password', [PasswordResetCodeController::class, 'sendCode']);
-Route::post('/reset-password', [PasswordResetCodeController::class, 'reset']);
+Route::middleware('throttle:auth')->group(function () {
+    Route::post('/register', [AuthController::class, 'register']);
+    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/forgot-password', [PasswordResetCodeController::class, 'sendCode']);
+    Route::post('/reset-password', [PasswordResetCodeController::class, 'reset']);
+});
 
 // Tour Guide routes (public - read only)
 Route::get('/destinations', [TourDestinationController::class, 'index']);
