@@ -58,7 +58,7 @@ Two rules hold everywhere: **every private route needs a JWT** (and admin routes
 - **Tour guides:** guide list and profiles.
 - **Accounts:** register, log in, profile with photo, change password, password reset by email code.
 - **Payments:** a payment page and payment history for signed-in users.
-- **Admin dashboard:** users, bookings and payments for the super admin; tour sessions and attendance for staff.
+- **Admin dashboard:** users, bookings and payments for the super admin.
 - **Contact:** a contact form saved through the API.
 
 ### Endpoints
@@ -73,7 +73,6 @@ All routes are under `/api`.
 | `POST /contact-messages` | Contact form |
 | `GET /me`, `PUT /profile`, `POST /profile/photo`, `/logout`, `/refresh`, `/change-password` | Signed-in profile and session (JWT) |
 | `GET/POST /payments` | Payments (JWT) |
-| `GET /session`, `POST /attendance`; `POST/PUT /session`, `POST /sessions` | Tour sessions and attendance (JWT; create / update need admin) |
 | `GET /admin/users`, `/admin/bookings`, `/admin/payments` | Super-admin dashboard |
 
 ## Screenshots
@@ -96,17 +95,17 @@ Every page, one picture each, captured on 13 December 2026. Public pages come fr
 flowchart LR
     T["Traveller"] --> C["React + TypeScript client"]
     O["Operator / admin"] --> C
-    C -- "same-domain /api, JWT" --> L["Laravel API<br/>auth:api · check.admin · super.admin"]
+    C -- "same-domain /api, JWT" --> L["Laravel API<br/>auth:api · super.admin"]
     L --> DB[("MySQL locally<br/>PostgreSQL on Render")]
     L --> M["SMTP<br/>reset codes"]
 ```
 
 | File | Responsibility |
 |---|---|
-| `server/routes/api.php` | Public, signed-in, admin and super-admin route groups |
-| `server/app/Http/Controllers/` | Auth, password reset, destinations, tour guides, payments, sessions, contact, admin dashboard |
-| `server/app/Models/` | User, TourDestination, TourGuide, Payment, Session, Attendance, ContactMessage |
-| `server/database/`, `database/migrations/` | Migrations and seeders |
+| `server/routes/api.php` | Public, signed-in and super-admin route groups |
+| `server/app/Http/Controllers/` | Auth, password reset, destinations, tour guides, payments, contact, admin dashboard |
+| `server/app/Models/` | User, TourDestination, TourGuide, Payment, ContactMessage |
+| `server/database/` | Migrations and seeders |
 | `client/src/views/` | Home, destination and guide details, tour guides, about, contact, auth pages, profile, payments, admin dashboard |
 | `client/src/ProtectedRoute.tsx`, `AdminRoute.tsx` | Route guards |
 | `client/src/api.ts` | API client |
@@ -135,12 +134,11 @@ sequenceDiagram
 
 ## Roles
 
-| Capability | Visitor | Signed-in user | Admin | Super admin |
-|---|---|---|---|---|
-| Destinations, guides, contact | ✓ | ✓ | ✓ | ✓ |
-| Profile, payments, sessions | — | ✓ | ✓ | ✓ |
-| Create / update sessions | — | — | ✓ | ✓ |
-| Users, bookings, payments dashboard | — | — | — | ✓ |
+| Capability | Visitor | Signed-in user | Super admin |
+|---|---|---|---|
+| Destinations, guides, contact | ✓ | ✓ | ✓ |
+| Profile, payments | — | ✓ | ✓ |
+| Users, bookings, payments dashboard | — | — | ✓ |
 
 ## Quick start
 
