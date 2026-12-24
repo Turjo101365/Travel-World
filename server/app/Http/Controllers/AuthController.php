@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Rules\NotSuperAdminEmail;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
@@ -22,7 +23,7 @@ class AuthController extends Controller
     {
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users', new NotSuperAdminEmail()],
             'password' => ['required', 'string', 'min:6'],
         ]);
 
@@ -62,7 +63,7 @@ class AuthController extends Controller
         $email = trim((string) $request->input('email'));
         $password = (string) $request->input('password');
 
-        if ($this->isSuperAdminEmail($email)) {
+        if (User::isSuperAdminEmail($email)) {
             return $this->loginSuperAdmin($email, $password);
         }
 
@@ -98,7 +99,7 @@ class AuthController extends Controller
      */
     private function loginSuperAdmin(string $email, string $password): JsonResponse
     {
-        $configuredPassword = (string) env('SUPER_ADMIN_PASSWORD', 'travelworld-admin-2026');
+        $configuredPassword = (string) config('admin.password');
 
         if ($configuredPassword === '' || !hash_equals($configuredPassword, $password)) {
             return response()->json([
@@ -110,12 +111,12 @@ class AuthController extends Controller
         $superAdmin = User::firstOrCreate(
             ['email' => $email],
             [
-                'name' => (string) env('SUPER_ADMIN_NAME', 'Travel World Super Admin'),
+                'name' => (string) config('admin.name'),
                 'password' => $password,
             ]
         );
 
-        $superAdmin->name = (string) env('SUPER_ADMIN_NAME', 'Travel World Super Admin');
+        $superAdmin->name = (string) config('admin.name');
         $superAdmin->password = $password;
         $superAdmin->save();
 
@@ -130,22 +131,6 @@ class AuthController extends Controller
                 'type' => 'bearer',
             ]
         ]);
-    }
-
-    /**
-     * Determine whether the attempted email belongs to the fixed super admin account.
-     *
-     * @param string $email
-     * @return bool
-     */
-    private function isSuperAdminEmail(string $email): bool
-    {
-        $superAdminEmail = (string) env('SUPER_ADMIN_EMAIL', 'admin@travelworld.com');
-        if ($superAdminEmail === '') {
-            return false;
-        }
-
-        return strcasecmp($email, $superAdminEmail) === 0;
     }
 
     /**
@@ -232,6 +217,8 @@ class AuthController extends Controller
                 'email',
                 'max:255',
                 Rule::unique('users', 'email')->ignore($user->id),
+                // The super admin keeps their own address; nobody else may switch to it.
+                ...($user->isSuperAdmin() ? [] : [new NotSuperAdminEmail()]),
             ],
             'phone' => ['nullable', 'string', 'max:30'],
             'address' => ['nullable', 'string', 'max:255'],
