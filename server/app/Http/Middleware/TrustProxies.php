@@ -8,11 +8,14 @@ use Illuminate\Http\Request;
 class TrustProxies extends Middleware
 {
     /**
-     * The trusted proxies for this application.
+     * The trusted proxies for this application, from config/app.php.
      *
-     * @var array<int, string>|string|null
+     * @return array<int, string>|string|null
      */
-    protected $proxies;
+    protected function proxies()
+    {
+        return config('app.trusted_proxies');
+    }
 
     /**
      * The headers that should be used to detect proxies.
