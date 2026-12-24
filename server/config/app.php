@@ -43,6 +43,20 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Trusted Proxies
+    |--------------------------------------------------------------------------
+    |
+    | Behind a load balancer the visitor's address and the https scheme arrive
+    | in X-Forwarded-* headers, which are only believed from these addresses.
+    | On Render the container is reachable only through its proxy, so '*' is
+    | the default there; anywhere else no proxy is trusted unless you list it.
+    |
+    */
+
+    'trusted_proxies' => env('TRUSTED_PROXIES', env('RENDER') ? '*' : null),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application URL
     |--------------------------------------------------------------------------
     |
