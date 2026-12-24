@@ -149,6 +149,10 @@ php artisan migrate --seed && php artisan serve --port=8080
 
 # frontend
 cd client && npm install && npm run dev       # http://localhost:5173, API at VITE_BACKEND_ENDPOINT
+
+# checks (CI runs the same)
+cd server && vendor/bin/phpunit     # 13 feature tests on in-memory SQLite
+cd client && npm run build
 ```
 
 ## Deploy
